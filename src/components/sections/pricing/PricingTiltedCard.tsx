@@ -155,7 +155,7 @@ const PricingTiltedCard = ({
                   <h3 className="text-[length:var(--text-body-lg)] font-semibold leading-[1.2]">{item.name}</h3>
                   {item.recommended && (
                     <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-[0.7rem] font-bold text-accent">
-                      Popular
+                      Recommended
                     </span>
                   )}
                 </div>

@@ -1,265 +1,485 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Maximize2, X, ChevronLeft, ChevronRight, BookOpen, ChevronDown, CheckCircle2 } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import LaunchfolioTwoTone from "@/components/kit/LaunchfolioTwoTone";
-import { MotionMedia } from "@/components/kit/Media";
-import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
+import Media from "@/components/kit/Media";
+import { lfSlide } from "@/components/kit/launchfolioReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const EASE: [number, number, number, number] = [0.4, 0, 0.2, 1];
-
-const HAND: Record<number, [number, number, number][]> = {
-  1: [[0, 0, 5]],
-  2: [
-    [-0.09, -0.06, -6],
-    [0.1, 0.07, 8],
-  ],
-  3: [
-    [-0.1, -0.12, 8],
-    [0.14, -0.06, 14],
-    [-0.04, 0.13, -5],
-  ],
-  4: [
-    [-0.01, -0.16, 10],
-    [0.16, -0.17, 15],
-    [-0.16, 0.06, -5],
-    [0.01, 0.15, 5],
-  ],
+export type CaseStudy = {
+  problem: string;
+  designChoices: string;
+  visitorCapabilities: string;
+  keyFeature: string;
 };
 
-type Pose = { x: number; y: number; rotate: number; scale: number };
-type Geo = { top: number; height: number; poses: Pose[] };
-
-type GalleryItem = {
+export type GalleryItem = {
+  id: string;
   title: string;
-  category?: string;
-  description?: string;
+  category: string;
+  description: string;
   imageSrc: string;
-  imageAlt?: string;
-  href?: string;
+  imageAlt: string;
+  href: string;
   isDemo?: boolean;
+  caseStudy?: CaseStudy;
 };
 
 type GalleryCardHandGridProps = {
   titleQuiet?: string;
-  title: string;
-  items: GalleryItem[];
-  itemLinkText?: string;
+  title?: string;
+  items?: GalleryItem[];
   viewAll?: { text: string; href: string };
   ariaLabel?: string;
   className?: string;
 };
 
-type CardProps = {
-  item: GalleryItem;
-  index: number;
-  count: number;
-  fly: boolean;
-  intro: number;
-  settled: boolean;
-  smooth: MotionValue<number>;
-  geo: MotionValue<Geo>;
-  linkText: string;
-  cellRef: (el: HTMLDivElement | null) => void;
-};
+const defaultItems: GalleryItem[] = [
+  {
+    id: "revora-ai",
+    title: "Revora AI",
+    category: "Booking & Customer Management OS",
+    description: "Automated booking and customer intake platform engineered specifically for local service providers.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575025880-fdoypwmc.png",
+    imageAlt: "Revora AI Booking OS interface showing automated scheduling and customer management",
+    href: "https://www.revoraautomations.com",
+    isDemo: false,
+    caseStudy: {
+      problem: "Service businesses lose revenue and client trust when appointment booking requires manual back-and-forth phone calls or delayed email responses.",
+      designChoices: "Dark-mode high-contrast interface built with focused typography, instant time-slot selection, clear service pricing, and zero-friction client onboarding.",
+      visitorCapabilities: "Visitors can select service packages, check real-time availability, schedule appointments, submit intake forms, and receive automated SMS/email confirmations.",
+      keyFeature: "Automated booking engine synchronizes schedule availability, manages customer intake forms, and eliminates scheduling friction completely."
+    }
+  },
+  {
+    id: "hustle-field-guide",
+    title: "Hustle Field Guide",
+    category: "Searchable Business Resource & Catalog",
+    description: "Comprehensive digital catalog featuring 1,000+ cataloged business ideas with cost and time breakdown tools.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573678000-sample2.png",
+    imageAlt: "Hustle Field Guide Atlas Edition cream interface showing catalog of side hustle ideas",
+    href: "https://www.hustlefieldguide.com",
+    isDemo: false,
+    caseStudy: {
+      problem: "Aspiring business owners get overwhelmed searching for vetted business ideas without realistic startup cost estimates or execution steps.",
+      designChoices: "Warm cream editorial layout inspired by classic field guides, optimized for fast filtering, clear metric callouts, and step-by-step checklists.",
+      visitorCapabilities: "Visitors can filter 1,000+ business ideas by startup budget, weekly time commitment, and difficulty level, and download actionable launch checklists.",
+      keyFeature: "Side-by-side comparison engine enables users to instantly filter and evaluate business ideas by initial budget and required weekly hours."
+    }
+  },
+  {
+    id: "retail-ecommerce",
+    title: "Retail & E-Commerce",
+    category: "Storefront & Catalog Template",
+    description: "Modern online storefront layout featuring product collections, shopping cart experience, and structured checkout workflow.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575055632-linf96zs.png",
+    imageAlt: "Retail and E-Commerce demonstration template storefront interface",
+    href: "https://client-demo-03-retail-and-e-commerce-wi8t0z.freebuff.site",
+    isDemo: true
+  },
+  {
+    id: "events-rentals",
+    title: "Events & Rentals",
+    category: "Venue & Equipment Rental Template",
+    description: "Event venue showcase and rental presentation template designed for space providers and equipment coordinators.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575066565-bwpt7e1c.png",
+    imageAlt: "Events and Rentals demonstration template venue booking interface",
+    href: "https://client-demo-06-events-and-rentals-5diddc.freebuff.site",
+    isDemo: true
+  },
+  {
+    id: "food-hospitality",
+    title: "Food & Hospitality",
+    category: "Restaurant & Dining Web Template",
+    description: "Hospitality web layout featuring interactive digital menus, location details, and online reservation inquiries.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575077308-sg5efxw1.png",
+    imageAlt: "Food and Hospitality demonstration template digital menu interface",
+    href: "https://client-demo-04-food-and-hospitality-r4gkyk.freebuff.site",
+    isDemo: true
+  }
+];
 
-const Card = ({ item, index, count, fly, intro, settled, smooth, geo, linkText, cellRef }: CardProps) => {
+export default function GalleryCardHandGrid({
+  titleQuiet = "Portfolio",
+  title = "Featured Projects & Demonstration Templates",
+  items = defaultItems,
+  viewAll,
+  ariaLabel,
+  className,
+}: GalleryCardHandGridProps) {
   const reduce = useReducedMotion();
-  const innerRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(innerRef, { once: true, margin: "0px 0px -10% 0px" });
-  const x = useTransform(() => (geo.get().poses[index]?.x ?? 0) * (1 - smooth.get()));
-  const y = useTransform(() => (geo.get().poses[index]?.y ?? 0) * (1 - smooth.get()));
-  const rotate = useTransform(() => (geo.get().poses[index]?.rotate ?? 0) * (1 - smooth.get()));
-  const scale = useTransform(() => {
-    const pose = geo.get().poses[index];
-    return pose ? pose.scale + (1 - pose.scale) * smooth.get() : 1;
-  });
-  const framed = fly && !settled && index < 4;
-  const ready = useImageReady(innerRef, inView);
-  const shown = fly || (inView && ready);
-  const isExternal = Boolean(item.href && item.href.startsWith("http"));
+  const [expandedCaseStudyId, setExpandedCaseStudyId] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
 
-  const body = (
-    <>
-      <div
-        className={cn(
-          "relative aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] transition-shadow duration-[600ms] ease-[cubic-bezier(0.68,0,0.22,0.83)]",
-          framed && "shadow-[0_0_0_8px_var(--card),0_24px_48px_-16px_color-mix(in_srgb,var(--foreground)_28%,transparent)]",
-        )}
-      >
-        {item.isDemo && (
-          <span className="absolute top-3 left-3 z-10 rounded-full bg-background/90 backdrop-blur-md px-3 py-1 text-[0.7rem] font-bold text-accent border border-border/80 shadow-sm">
-            Demonstration Template
-          </span>
-        )}
-        <MotionMedia
-          initial={reduce ? false : { scale: 1.12 }}
-          animate={shown ? { scale: 1 } : undefined}
-          transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1], delay: fly ? intro : (index % 2) * 0.1 }}
-          src={item.imageSrc}
-          alt={item.imageAlt ?? ""}
-          loading={fly && index < 4 ? "eager" : "lazy"}
-          decoding="async"
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
-      <div className={cn("mt-3 flex items-start justify-between gap-4 transition-opacity duration-[600ms] ease-[cubic-bezier(0.68,0,0.22,0.83)]", framed ? "opacity-0" : "opacity-100")}>
-        <div className="flex min-w-0 flex-col gap-1">
-          <h3 className="text-[length:var(--text-body-lg)] font-medium leading-[1.3] tracking-[-0.02em] [overflow-wrap:anywhere]">{item.title}</h3>
-          {item.category && <p className="text-[length:var(--text-label)] font-semibold leading-[1.2] text-muted-foreground">{item.category}</p>}
-          {item.description && <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground leading-[1.5]">{item.description}</p>}
-        </div>
-        {item.href && (
-          <div className="mt-1 flex shrink-0 items-center gap-1 text-accent opacity-90 transition-opacity duration-300 group-hover:opacity-100 font-semibold">
-            <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={2} />
-            <p className="whitespace-nowrap text-[length:var(--text-label)]">{isExternal ? "Visit Site" : linkText}</p>
-          </div>
-        )}
-      </div>
-    </>
-  );
-
-  return (
-    <div ref={cellRef} className="min-w-0">
-      <motion.div style={{ x, y, rotate, scale, zIndex: framed ? count - index : undefined }} className="relative">
-        <motion.div
-          ref={innerRef}
-          initial={reduce ? false : { opacity: 0.001, y: 40, filter: "blur(5px)" }}
-          animate={shown ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
-          transition={{ duration: fly ? 0.5 : 0.8, ease: EASE, delay: fly ? intro : (index % 2) * 0.1 }}
-        >
-          {item.href ? (
-            <a
-              href={item.href}
-              target={isExternal ? "_blank" : undefined}
-              rel={isExternal ? "noopener noreferrer" : undefined}
-              className="group block text-foreground"
-            >
-              {body}
-            </a>
-          ) : (
-            <div className="text-foreground">{body}</div>
-          )}
-        </motion.div>
-      </motion.div>
-    </div>
-  );
-};
-
-const GalleryCardHandGrid = ({ titleQuiet, title, items, itemLinkText = "View project", viewAll, ariaLabel, className }: GalleryCardHandGridProps) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
-  usePreloadImages(sectionRef, "150%");
-  const reduce = useReducedMotion();
-  const [fly, setFly] = useState(false);
-  const [intro, setIntro] = useState(0);
-  const [settled, setSettled] = useState(true);
-  const geo = useMotionValue<Geo>({ top: 0, height: 1, poses: [] });
-  const { scrollY } = useScroll();
-  const progress = useTransform(() => {
-    const g = geo.get();
-    if (!g.poses.length) return 1;
-    return Math.min(1, Math.max(0, (scrollY.get() - g.top) / g.height));
-  });
-  const smooth = useSpring(progress, { stiffness: 1000, damping: 130, mass: 1 });
-
-  useMotionValueEvent(smooth, "change", (value) => setSettled(value > 0.9));
-
+  // Keyboard controls for Lightbox
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || reduce) return;
-    const media = window.matchMedia("(min-width: 880px)");
-    const hero = Array.from(document.querySelectorAll<HTMLElement>("[data-card-hand]")).find((el) => el.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING);
-    const slot = hero?.querySelector<HTMLElement>("[data-card-hand-slot]");
-
-    setIntro(Number(hero?.dataset.introDelay) || 0);
-
-    const measure = () => {
-      const on = !!hero && !!slot && media.matches && hero.getClientRects().length > 0;
-      setFly(on);
-      if (!on) {
-        geo.set({ top: 0, height: 1, poses: [] });
-        smooth.jump(1);
-        setSettled(true);
-        return;
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) => (prev !== null ? (prev - 1 + items.length) % items.length : null));
       }
-      const sy = window.scrollY;
-      const heroRect = hero.getBoundingClientRect();
-      const slotRect = slot.getBoundingClientRect();
-      const count = Math.min(items.length, 4);
-      const table = HAND[count] ?? [];
-      const poses = table.map(([px, py, rotate], i) => {
-        const cell = cellRefs.current[i];
-        if (!cell) return { x: 0, y: 0, rotate: 0, scale: 1 };
-        const rect = cell.getBoundingClientRect();
-        return {
-          x: slotRect.left + slotRect.width * (0.5 + px) - (rect.left + rect.width / 2),
-          y: slotRect.top + slotRect.height * (0.5 + py) - (rect.top + rect.height / 2),
-          rotate,
-          scale: (slotRect.width * 0.7) / rect.width,
-        };
-      });
-      geo.set({ top: heroRect.top + sy, height: Math.max(1, heroRect.height), poses });
-      smooth.jump(progress.get());
-      setSettled(progress.get() > 0.9);
+      if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) => (prev !== null ? (prev + 1) % items.length : null));
+      }
     };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxIndex, items.length]);
 
-    measure();
-    document.fonts?.ready.then(measure);
-    const observer = new ResizeObserver(measure);
-    observer.observe(section);
-    if (hero) observer.observe(hero);
-    media.addEventListener("change", measure);
-    return () => {
-      observer.disconnect();
-      media.removeEventListener("change", measure);
-    };
-  }, [reduce, items.length, geo, smooth, progress]);
+  const primaryProjects = items.filter((item) => !item.isDemo);
+  const demoProjects = items.filter((item) => item.isDemo);
 
   return (
     <section
-      ref={sectionRef}
-      data-card-hand-grid
+      id="work"
       aria-label={ariaLabel ?? [titleQuiet, title].filter(Boolean).join(" ")}
-      className={cn("relative overflow-x-clip border-b border-border py-[var(--section-space)] text-foreground", fly && "z-[1]", className)}
+      className={cn("relative border-b border-border py-[var(--section-space)] text-foreground", className)}
     >
       <div className="mx-auto w-[var(--container)]">
-        <LaunchfolioTwoTone quiet={titleQuiet} strong={title} className="max-w-[16em] text-[length:var(--text-h2)] leading-[1]" />
-
-        <div className="mt-[clamp(2.5rem,5vw,3.75rem)] grid grid-cols-1 gap-x-[clamp(1rem,1.7vw,1.5rem)] gap-y-[clamp(2rem,3vw,2.5rem)] lg:grid-cols-2">
-          {items.map((item, index) => (
-            <Card
-              key={`${index}-${item.imageSrc}`}
-              item={item}
-              index={index}
-              count={Math.min(items.length, 4)}
-              fly={fly}
-              intro={intro}
-              settled={settled}
-              smooth={smooth}
-              geo={geo}
-              linkText={itemLinkText}
-              cellRef={(el) => {
-                cellRefs.current[index] = el;
-              }}
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <LaunchfolioTwoTone
+              quiet={titleQuiet}
+              strong={title}
+              className="max-w-[18em] text-[length:var(--text-h2)] leading-[1] tracking-[var(--heading-tracking)]"
             />
-          ))}
+            <p className="mt-3 max-w-[32rem] text-[length:var(--text-small)] text-muted-foreground">
+              Production web applications and demonstration site templates built for client performance and lead generation.
+            </p>
+          </div>
+
+          {viewAll && (
+            <a href={viewAll.href} className="btn-secondary text-[length:var(--text-small)] shrink-0">
+              {viewAll.text}
+              <ArrowUpRight className="size-4 shrink-0" strokeWidth={1.75} />
+            </a>
+          )}
         </div>
 
-        {viewAll && (
-          <div className="mt-[clamp(2.5rem,5vw,3.5rem)] flex justify-center">
-            <a href={viewAll.href} className="btn-link text-[length:var(--text-body-lg)]">
-              {viewAll.text}
-              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
-            </a>
+        {/* TOP TIER: Primary Projects (Revora AI & Hustle Field Guide) - Largest Cards */}
+        <div className="mt-[clamp(2rem,4vw,3rem)] grid grid-cols-1 gap-[clamp(1.5rem,3vw,2.5rem)] lg:grid-cols-2">
+          {primaryProjects.map((item) => {
+            const isExpanded = expandedCaseStudyId === item.id;
+            const globalIndex = items.findIndex((i) => i.id === item.id);
+
+            return (
+              <motion.article
+                key={item.id}
+                {...lfSlide(globalIndex, reduce)}
+                className="kit-card flex flex-col justify-between p-[clamp(1.25rem,2vw,1.75rem)]"
+              >
+                <div>
+                  {/* Outside Badge */}
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[length:var(--text-label)] font-semibold text-accent">
+                      <span className="size-1.5 rounded-full bg-accent" />
+                      Featured Production Project
+                    </span>
+                    <span className="text-[length:var(--text-label)] font-medium text-muted-foreground">
+                      {item.category}
+                    </span>
+                  </div>
+
+                  {/* 4:3 Aspect Ratio Screenshot Container with object-fit: contain */}
+                  <div
+                    onClick={() => setLightboxIndex(globalIndex)}
+                    className="group relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card p-1 transition-all duration-300 hover:border-accent/40 cursor-pointer"
+                  >
+                    <Media
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      loading="eager"
+                      decoding="async"
+                      className="size-full aspect-[4/3] object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                    <div className="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/20 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/90 backdrop-blur-md px-3.5 py-1.5 text-[length:var(--text-label)] font-bold text-foreground shadow-lg">
+                        <Maximize2 className="size-3.5" />
+                        View Full Screenshot
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Title & Description */}
+                  <div className="mt-4">
+                    <h3 className="text-[length:var(--text-h3)] font-semibold leading-[1.2] text-foreground">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  {/* Expandable Case Study Drawer */}
+                  {item.caseStudy && (
+                    <div className="mt-4 border-t border-border pt-3">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedCaseStudyId(isExpanded ? null : item.id)}
+                        className="flex w-full items-center justify-between text-left text-[length:var(--text-small)] font-semibold text-accent transition-colors hover:text-accent/80"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <BookOpen className="size-4" />
+                          {isExpanded ? "Hide Case Study" : "Expand Case Study"}
+                        </span>
+                        <ChevronDown className={cn("size-4 transition-transform duration-300", isExpanded && "rotate-180")} />
+                      </button>
+
+                      <AnimatePresence>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-3 flex flex-col gap-3.5 rounded-lg border border-border bg-background/60 p-4 text-[length:var(--text-small)]">
+                              <div>
+                                <h4 className="font-semibold text-foreground flex items-center gap-1.5 text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
+                                  Customer Problem
+                                </h4>
+                                <p className="mt-1 text-muted-foreground leading-[1.5]">{item.caseStudy.problem}</p>
+                              </div>
+
+                              <div>
+                                <h4 className="font-semibold text-foreground flex items-center gap-1.5 text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
+                                  Design Choices
+                                </h4>
+                                <p className="mt-1 text-muted-foreground leading-[1.5]">{item.caseStudy.designChoices}</p>
+                              </div>
+
+                              <div>
+                                <h4 className="font-semibold text-foreground flex items-center gap-1.5 text-[length:var(--text-label)] uppercase tracking-wider text-muted-foreground">
+                                  What Visitors Can Do
+                                </h4>
+                                <p className="mt-1 text-muted-foreground leading-[1.5]">{item.caseStudy.visitorCapabilities}</p>
+                              </div>
+
+                              <div className="border-t border-border/70 pt-2.5">
+                                <div className="flex items-start gap-2 text-foreground font-medium">
+                                  <CheckCircle2 className="size-4 shrink-0 text-accent mt-0.5" />
+                                  <span>{item.caseStudy.keyFeature}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  )}
+                </div>
+
+                {/* Card Footer Actions */}
+                <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(globalIndex)}
+                    className="inline-flex items-center gap-1.5 text-[length:var(--text-label)] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Maximize2 className="size-3.5" />
+                    Full Size Screenshot
+                  </button>
+
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary text-[length:var(--text-label)] inline-flex items-center gap-1.5 py-1.5 px-3.5"
+                  >
+                    <span>Visit Site</span>
+                    <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                  </a>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+
+        {/* BOTTOM TIER: Demonstration Templates (3 Columns) */}
+        <div className="mt-[clamp(2.5rem,4vw,3.5rem)] flex flex-col gap-4">
+          <div className="border-t border-border pt-6">
+            <h3 className="text-[length:var(--text-h3)] font-medium leading-[1.2] text-foreground">
+              Demonstration Templates
+            </h3>
+            <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground">
+              Ready-to-adapt industry demonstration layouts built for client customization.
+            </p>
           </div>
-        )}
+
+          <div className="grid grid-cols-1 gap-[clamp(1rem,1.5vw,1.5rem)] md:grid-cols-3">
+            {demoProjects.map((item) => {
+              const globalIndex = items.findIndex((i) => i.id === item.id);
+
+              return (
+                <motion.article
+                  key={item.id}
+                  {...lfSlide(globalIndex, reduce)}
+                  className="kit-card flex flex-col justify-between p-[clamp(1.001rem,1.5vw,1.25rem)]"
+                >
+                  <div>
+                    {/* Outside Badge */}
+                    <div className="mb-2.5 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/80 px-2.5 py-0.5 text-[0.7rem] font-bold text-accent">
+                        Demonstration Template
+                      </span>
+                      <span className="text-[0.7rem] font-medium text-muted-foreground truncate max-w-[10rem]">
+                        {item.category.split(" ")[0]}
+                      </span>
+                    </div>
+
+                    {/* 4:3 Aspect Ratio Screenshot Container */}
+                    <div
+                      onClick={() => setLightboxIndex(globalIndex)}
+                      className="group relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card p-1 transition-all duration-300 hover:border-accent/40 cursor-pointer"
+                    >
+                      <Media
+                        src={item.imageSrc}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full aspect-[4/3] object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/20 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 backdrop-blur-md px-3 py-1 text-[0.7rem] font-bold text-foreground">
+                          <Maximize2 className="size-3" />
+                          View
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Title & Description */}
+                    <div className="mt-3">
+                      <h4 className="text-[length:var(--text-body-lg)] font-semibold leading-[1.25] text-foreground">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1.5 text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-border pt-3">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(globalIndex)}
+                      className="text-[length:var(--text-label)] font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      Screenshot
+                    </button>
+
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary text-[length:var(--text-label)] py-1 px-3 inline-flex items-center gap-1"
+                    >
+                      <span>Visit Site</span>
+                      <ArrowUpRight className="size-3" />
+                    </a>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        </div>
       </div>
+
+      {/* FULL-SIZE SCREENSHOT LIGHTBOX MODAL WITH KEYBOARD & CLOSE BUTTON */}
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6"
+            onClick={() => setLightboxIndex(null)}
+          >
+            <div
+              ref={lightboxRef}
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[90vh] max-w-[90vw] flex-col items-center justify-center rounded-[var(--radius-card)] border border-border bg-card p-4 shadow-2xl"
+            >
+              {/* Header bar */}
+              <div className="mb-3 flex w-full items-center justify-between border-b border-border pb-3">
+                <div className="flex items-center gap-3">
+                  <h3 className="text-[length:var(--text-body-lg)] font-bold text-foreground">
+                    {items[lightboxIndex].title}
+                  </h3>
+                  {items[lightboxIndex].isDemo && (
+                    <span className="rounded-full bg-accent/20 px-2.5 py-0.5 text-[0.7rem] font-bold text-accent">
+                      Demonstration Template
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <a
+                    href={items[lightboxIndex].href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary text-[length:var(--text-label)] py-1 px-3 inline-flex items-center gap-1"
+                  >
+                    <span>Visit Site</span>
+                    <ArrowUpRight className="size-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(null)}
+                    aria-label="Close screenshot modal"
+                    className="flex size-9 items-center justify-center rounded-full bg-secondary text-foreground hover:bg-border transition-colors"
+                  >
+                    <X className="size-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Full Screenshot Viewport */}
+              <div className="relative aspect-[4/3] w-full max-w-[54rem] max-h-[70vh] overflow-hidden rounded-[var(--radius-image)] border border-border bg-black/50">
+                <Media
+                  src={items[lightboxIndex].imageSrc}
+                  alt={items[lightboxIndex].imageAlt}
+                  loading="eager"
+                  className="size-full aspect-[4/3] object-contain"
+                />
+
+                {/* Left/Right Navigation buttons inside lightbox */}
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  onClick={() => setLightboxIndex((prev) => (prev !== null ? (prev - 1 + items.length) % items.length : null))}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 flex size-10 items-center justify-center rounded-full bg-background/80 text-foreground border border-border hover:bg-background transition-colors"
+                >
+                  <ChevronLeft className="size-6" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  onClick={() => setLightboxIndex((prev) => (prev !== null ? (prev + 1) % items.length : null))}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 flex size-10 items-center justify-center rounded-full bg-background/80 text-foreground border border-border hover:bg-background transition-colors"
+                >
+                  <ChevronRight className="size-6" />
+                </button>
+              </div>
+
+              {/* Footer info in lightbox */}
+              <div className="mt-3 flex w-full items-center justify-between text-[length:var(--text-small)] text-muted-foreground">
+                <p>{items[lightboxIndex].imageAlt}</p>
+                <p className="font-mono text-[length:var(--text-label)]">
+                  {lightboxIndex + 1} / {items.length} (Use ← → keys or Esc to close)
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
-};
-
-export default GalleryCardHandGrid;
+}
