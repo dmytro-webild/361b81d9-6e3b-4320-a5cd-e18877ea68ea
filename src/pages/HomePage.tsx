@@ -10,8 +10,8 @@ import ContactBookingCard from "@/components/sections/contact/ContactBookingCard
 import LaunchfolioLoader from "@/components/kit/LaunchfolioLoader";
 
 export default function HomePage() {
-  const revoraImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332157-3reotncn.png";
-  const hustleImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332159-jphr8hl0.png";
+  const revoraImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575025880-fdoypwmc.png";
+  const hustleImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575036524-qa4ud5rg.png";
   const portraitImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332160-zgsr7sfa.jpg";
 
   return (
@@ -167,7 +167,7 @@ export default function HomePage() {
               title: "Retail & E-Commerce",
               category: "Demonstration Template",
               description: "Storefront template with catalog and cart workflow.",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-customer-reviewing-clothes_482257-84194.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575055632-linf96zs.png",
               imageAlt: "Female customer reviewing clothes",
               href: "https://client-demo-03-retail-and-e-commerce-wi8t0z.freebuff.site",
               isDemo: true
@@ -176,7 +176,7 @@ export default function HomePage() {
               title: "Events & Rentals",
               category: "Demonstration Template",
               description: "Space rental and venue booking presentation template.",
-              imageSrc: "https://img.b2bpic.net/free-photo/traditional-spanish-food-world-tourism-day_23-2149114035.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575066565-bwpt7e1c.png",
               imageAlt: "Traditional spanish food on world tourism day",
               href: "https://client-demo-06-events-and-rentals-5diddc.freebuff.site",
               isDemo: true
@@ -185,7 +185,7 @@ export default function HomePage() {
               title: "Food & Hospitality",
               category: "Demonstration Template",
               description: "Restaurant web template with online menus and booking.",
-              imageSrc: "https://img.b2bpic.net/free-photo/person-eating-seaweed-snacks_23-2150519983.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575077308-sg5efxw1.png",
               imageAlt: "Person eating seaweed snacks",
               href: "https://client-demo-04-food-and-hospitality-r4gkyk.freebuff.site",
               isDemo: true
