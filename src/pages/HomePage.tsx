@@ -1,17 +1,19 @@
 import HeroCardHand from "@/components/sections/hero/HeroCardHand";
-import AboutSection from "@/components/sections/about/AboutSection";
-import FeaturesToolStackList from "@/components/sections/features/FeaturesToolStackList";
 import GalleryCardHandGrid from "@/components/sections/gallery/GalleryCardHandGrid";
-import ProcessPillSteps from "@/components/sections/features/ProcessPillSteps";
+import FeaturesToolStackList from "@/components/sections/features/FeaturesToolStackList";
+import AboutSection from "@/components/sections/about/AboutSection";
 import PricingTiltedCard from "@/components/sections/pricing/PricingTiltedCard";
-import TestimonialQuoteGrid from "@/components/sections/testimonial/TestimonialQuoteGrid";
+import ProcessPillSteps from "@/components/sections/features/ProcessPillSteps";
 import FaqStickyBooking from "@/components/sections/faq/FaqStickyBooking";
 import ContactBookingCard from "@/components/sections/contact/ContactBookingCard";
 import LaunchfolioLoader from "@/components/kit/LaunchfolioLoader";
 
 export default function HomePage() {
   const revoraImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575025880-fdoypwmc.png";
-  const hustleImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575036524-qa4ud5rg.png";
+  const hustleImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573678000-sample2.png";
+  const retailImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575055632-linf96zs.png";
+  const eventsImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575066565-bwpt7e1c.png";
+  const foodImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575077308-sg5efxw1.png";
   const portraitImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332160-zgsr7sfa.jpg";
 
   return (
@@ -21,215 +23,178 @@ export default function HomePage() {
         role="Independent Web Designer & Developer"
       />
 
+      {/* 1. HERO */}
       <div id="home" data-webild-section="HeroCardHand" data-webild-section-id="HeroCardHand-1" data-section="home" data-scene>
         <HeroCardHand
           introDelay={0.25}
-          availability="Accepting New Projects • Denver & Remote Nationwide"
+          availability="Websites from $199 • Denver & Remote Nationwide"
           titleQuiet="I build websites"
           title="that build businesses."
-          descriptionLead="Independent web designer & developer in Denver, Colorado."
-          description="Combining modern development frameworks, AI-assisted development, and automation to build practical digital tools and websites for businesses nationwide."
+          descriptionLead="I'm Caedmon, an independent web designer based in Denver, Colorado."
+          description="I build websites, booking systems and digital tools that help small businesses attract customers and simplify everyday work."
           primaryButton={{
             text: "Explore My Work",
             href: "#work"
           }}
           secondaryButton={{
-            text: "Free Consultation",
+            text: "Get a Free Estimate",
             href: "#contact-booking-card"
           }}
           images={[
             {
               src: revoraImg,
-              alt: "Revora AI Booking OS dark green interface"
+              alt: "Revora AI Booking OS interface showing automated scheduling"
             },
             {
               src: hustleImg,
               alt: "Hustle Field Guide Atlas Edition cream interface"
             },
             {
-              src: "https://img.b2bpic.net/free-psd/pop-up-shop-template-design_23-2150955485.jpg",
-              alt: "Pop up shop template design"
+              src: retailImg,
+              alt: "Retail and E-Commerce demonstration template interface"
             },
             {
-              src: "https://img.b2bpic.net/free-psd/flat-design-new-year-landing-page_23-2149932350.jpg",
-              alt: "Flat design new year landing page"
+              src: eventsImg,
+              alt: "Events and Rentals demonstration template interface"
             }
           ]}
         />
       </div>
 
-      <div id="about" data-webild-section="AboutSection" data-webild-section-id="AboutSection-1" data-section="about">
-        <AboutSection />
-      </div>
-
-      <div id="services" data-webild-section="FeaturesToolStackList" data-webild-section-id="FeaturesToolStackList-1" data-section="services">
-        <FeaturesToolStackList
-          titleQuiet="Capabilities & Tooling"
-          title="Development & Technology Stack"
-          toolsLabel="Technologies & Tools Used"
-          tools={[
-            {
-              name: "React",
-              icon: "code-2"
-            },
-            {
-              name: "TypeScript",
-              icon: "terminal"
-            },
-            {
-              name: "Tailwind CSS",
-              icon: "layout"
-            },
-            {
-              name: "Vite",
-              icon: "zap"
-            },
-            {
-              name: "Convex",
-              icon: "database"
-            },
-            {
-              name: "GitHub",
-              icon: "github"
-            },
-            {
-              name: "Freebuff",
-              icon: "layers"
-            },
-            {
-              name: "n8n",
-              icon: "git-merge"
-            },
-            {
-              name: "AI & Automation",
-              icon: "workflow"
-            }
-          ]}
-          items={[
-            {
-              title: "Revora AI",
-              description: "Automated appointment booking and customer management system engineered for service businesses.",
-              icon: "calendar-check",
-              href: "https://www.revoraautomations.com"
-            },
-            {
-              title: "Hustle Field Guide",
-              description: "Searchable side hustle resource platform with 1,000 catalogued ideas, real starting costs, and step-by-step plans.",
-              icon: "search",
-              href: "https://www.hustlefieldguide.com"
-            },
-            {
-              title: "Retail & E-Commerce (Demonstration Template)",
-              description: "Modern online storefront layout featuring product collections, shopping cart experience, and structured checkout.",
-              icon: "shopping-bag",
-              href: "https://client-demo-03-retail-and-e-commerce-wi8t0z.freebuff.site"
-            },
-            {
-              title: "Events & Rentals (Demonstration Template)",
-              description: "Event venue showcase and rental booking template designed for space providers and event coordinators.",
-              icon: "building-2",
-              href: "https://client-demo-06-events-and-rentals-5diddc.freebuff.site"
-            },
-            {
-              title: "Food & Hospitality (Demonstration Template)",
-              description: "Restaurant and hospitality web template featuring digital menus, location details, and reservation inquiries.",
-              icon: "coffee",
-              href: "https://client-demo-04-food-and-hospitality-r4gkyk.freebuff.site"
-            }
-          ]}
-        />
-      </div>
-
+      {/* 2. FEATURED PROJECTS */}
       <div id="work" data-webild-section="GalleryCardHandGrid" data-webild-section-id="GalleryCardHandGrid-1" data-section="work" data-scene data-gallery>
         <GalleryCardHandGrid
           titleQuiet="Portfolio"
           title="Featured Projects & Demos"
           items={[
             {
+              id: "revora-ai",
               title: "Revora AI",
-              category: "Booking & Customer Management",
-              description: "Automated booking OS for service businesses.",
+              category: "Booking & Customer Management OS",
+              description: "Automated booking and customer intake platform engineered specifically for local service providers.",
               imageSrc: revoraImg,
-              imageAlt: "Revora AI Booking interface",
+              imageAlt: "Revora AI Booking OS interface showing automated scheduling and customer management",
               href: "https://www.revoraautomations.com",
-              isDemo: false
+              isDemo: false,
+              caseStudy: {
+                problem: "Service businesses lose revenue and client trust when appointment booking requires manual back-and-forth phone calls or delayed email responses.",
+                designChoices: "Dark-mode high-contrast interface built with focused typography, instant time-slot selection, clear service pricing, and zero-friction client onboarding.",
+                visitorCapabilities: "Visitors can select service packages, check real-time availability, schedule appointments, submit intake forms, and receive automated SMS/email confirmations.",
+                keyFeature: "Automated booking engine synchronizes schedule availability, manages customer intake forms, and eliminates scheduling friction completely."
+              }
             },
             {
+              id: "hustle-field-guide",
               title: "Hustle Field Guide",
-              category: "Resource Platform & Checklists",
-              description: "Searchable catalog of side hustle ideas, time estimates, and plans.",
+              category: "Searchable Business Resource & Catalog",
+              description: "Comprehensive digital catalog featuring 1,000+ cataloged business ideas with cost and time breakdown tools.",
               imageSrc: hustleImg,
-              imageAlt: "Hustle Field Guide interface",
+              imageAlt: "Hustle Field Guide Atlas Edition cream interface showing catalog of side hustle ideas",
               href: "https://www.hustlefieldguide.com",
-              isDemo: false
+              isDemo: false,
+              caseStudy: {
+                problem: "Aspiring business owners get overwhelmed searching for vetted business ideas without realistic startup cost estimates or execution steps.",
+                designChoices: "Warm cream editorial layout inspired by classic field guides, optimized for fast filtering, clear metric callouts, and step-by-step checklists.",
+                visitorCapabilities: "Visitors can filter 1,000+ business ideas by startup budget, weekly time commitment, and difficulty level, and download actionable launch checklists.",
+                keyFeature: "Side-by-side comparison engine enables users to instantly filter and evaluate business ideas by initial budget and required weekly hours."
+              }
             },
             {
+              id: "retail-ecommerce",
               title: "Retail & E-Commerce",
-              category: "Demonstration Template",
-              description: "Storefront template with catalog and cart workflow.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575055632-linf96zs.png",
-              imageAlt: "Female customer reviewing clothes",
+              category: "Storefront & Catalog Template",
+              description: "Modern online storefront layout featuring product collections, shopping cart experience, and structured checkout workflow.",
+              imageSrc: retailImg,
+              imageAlt: "Retail and E-Commerce demonstration template storefront interface",
               href: "https://client-demo-03-retail-and-e-commerce-wi8t0z.freebuff.site",
               isDemo: true
             },
             {
+              id: "events-rentals",
               title: "Events & Rentals",
-              category: "Demonstration Template",
-              description: "Space rental and venue booking presentation template.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575066565-bwpt7e1c.png",
-              imageAlt: "Traditional spanish food on world tourism day",
+              category: "Venue & Equipment Rental Template",
+              description: "Event venue showcase and rental presentation template designed for space providers and equipment coordinators.",
+              imageSrc: eventsImg,
+              imageAlt: "Events and Rentals demonstration template venue booking interface",
               href: "https://client-demo-06-events-and-rentals-5diddc.freebuff.site",
               isDemo: true
             },
             {
+              id: "food-hospitality",
               title: "Food & Hospitality",
-              category: "Demonstration Template",
-              description: "Restaurant web template with online menus and booking.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797575077308-sg5efxw1.png",
-              imageAlt: "Person eating seaweed snacks",
+              category: "Restaurant & Dining Web Template",
+              description: "Hospitality web layout featuring interactive digital menus, location details, and online reservation inquiries.",
+              imageSrc: foodImg,
+              imageAlt: "Food and Hospitality demonstration template digital menu interface",
               href: "https://client-demo-04-food-and-hospitality-r4gkyk.freebuff.site",
               isDemo: true
             }
           ]}
           viewAll={{
-            text: "Request a Similar Website",
+            text: "Get a Free Estimate",
             href: "#contact-booking-card"
           }}
         />
       </div>
 
-      <div id="process-pill-steps" data-webild-section="ProcessPillSteps" data-webild-section-id="ProcessPillSteps-1" data-section="process-pill-steps">
-        <ProcessPillSteps
-          titleQuiet="Methodology & Turnaround"
-          title="Project Timelines & Process"
-          descriptionLead="Clear expectations from estimate to launch."
-          description="A disciplined development workflow engineered to deliver high-performance websites within transparent timeframes."
-          ariaLabel="Development process steps"
+      {/* 3. SERVICES */}
+      <div id="services" data-webild-section="FeaturesToolStackList" data-webild-section-id="FeaturesToolStackList-1" data-section="services">
+        <FeaturesToolStackList
+          titleQuiet="Client Solutions"
+          title="What You Can Hire Me to Build"
+          toolsLabel="Development Stack & Tooling"
+          tools={[
+            { name: "React", icon: "code-2" },
+            { name: "TypeScript", icon: "terminal" },
+            { name: "Tailwind CSS", icon: "layout" },
+            { name: "Vite", icon: "zap" },
+            { name: "Convex", icon: "database" },
+            { name: "GitHub", icon: "github" },
+            { name: "Freebuff", icon: "layers" },
+            { name: "n8n", icon: "git-merge" },
+            { name: "AI & Automation", icon: "cpu" }
+          ]}
           items={[
             {
-              title: "Discovery & Free Consultation (1–2 Days)",
-              description: "Free initial consultation to review your business goals, required functionality, and scope for a clear starting estimate.",
-              icon: "Target"
+              title: "Landing Pages (From $199)",
+              description: "High-conversion single-page websites designed to present your offer clearly and generate business inquiries.",
+              icon: "panel-top"
             },
             {
-              title: "Landing Pages (3–5 Business Days)",
-              description: "High-conversion single-page websites structured for quick turnaround, responsive layout, and lead generation.",
-              icon: "Layout"
+              title: "Business & Professional Websites (From $399–$699)",
+              description: "Custom multi-page sites with clean editorial typography, service breakdowns, and lead capture forms.",
+              icon: "globe"
             },
             {
-              title: "Standard Websites (1–3 Weeks)",
-              description: "Multi-page business websites with service breakdowns, editorial typography, automated forms, and SEO fundamentals.",
-              icon: "Code2"
+              title: "Booking & Scheduling Systems (From $899)",
+              description: "Integrated online scheduling, calendar sync, and automated customer booking workflows for service providers.",
+              icon: "calendar-check"
             },
             {
-              title: "Advanced Websites & Apps (3–6 Weeks)",
-              description: "Custom web applications, e-commerce storefronts, or booking platforms tailored to your operational requirements.",
-              icon: "Rocket"
+              title: "E-Commerce Storefronts (From $1,199)",
+              description: "Full online storefront with product catalog management, shopping cart experience, and secure payment checkout.",
+              icon: "shopping-bag"
+            },
+            {
+              title: "Custom Web Applications (From $1,499)",
+              description: "Tailored web tools, dashboards, client portals, and automated workflows engineered for business operations.",
+              icon: "code-2"
+            },
+            {
+              title: "Website Redesigns (From $299)",
+              description: "Modern overhaul of your current site to improve performance, mobile layout, and visual identity.",
+              icon: "refresh-cw"
             }
           ]}
         />
       </div>
 
+      {/* 4. ABOUT */}
+      <div id="about" data-webild-section="AboutSection" data-webild-section-id="AboutSection-1" data-section="about">
+        <AboutSection />
+      </div>
+
+      {/* 5. PRICING AND ESTIMATOR */}
       <div id="pricing" data-webild-section="PricingTiltedCard" data-webild-section-id="PricingTiltedCard-1" data-section="pricing">
         <PricingTiltedCard
           titleQuiet="Transparent Investment"
@@ -301,15 +266,41 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="principles" data-webild-section="TestimonialQuoteGrid" data-webild-section-id="TestimonialQuoteGrid-1" data-section="principles">
-        <TestimonialQuoteGrid
-          titleQuiet="Core Principles"
-          title="Why Work With an Independent Developer"
-          proofLabel="Direct Collaboration"
+      {/* 6. PROCESS */}
+      <div id="process" data-webild-section="ProcessPillSteps" data-webild-section-id="ProcessPillSteps-1" data-section="process">
+        <ProcessPillSteps
+          titleQuiet="Methodology & Turnaround"
+          title="Project Timelines & Process"
+          descriptionLead="Clear expectations from estimate to launch."
+          description="A disciplined development workflow engineered to deliver high-performance websites within transparent timeframes."
+          ariaLabel="Development process steps"
+          items={[
+            {
+              title: "Discovery & Free Consultation (1–2 Days)",
+              description: "Free initial consultation to review your business goals, required functionality, and scope for a clear starting estimate.",
+              icon: "Target"
+            },
+            {
+              title: "Landing Pages (3–5 Business Days)",
+              description: "High-conversion single-page websites structured for quick turnaround, responsive layout, and lead generation.",
+              icon: "Layout"
+            },
+            {
+              title: "Standard Websites (1–3 Weeks)",
+              description: "Multi-page business websites with service breakdowns, editorial typography, automated forms, and SEO fundamentals.",
+              icon: "Code2"
+            },
+            {
+              title: "Advanced Websites & Apps (3–6 Weeks)",
+              description: "Custom web applications, e-commerce storefronts, or booking platforms tailored to your operational requirements.",
+              icon: "Rocket"
+            }
+          ]}
         />
       </div>
 
-      <div id="contact" data-webild-section="FaqStickyBooking" data-webild-section-id="FaqStickyBooking-1" data-section="contact">
+      {/* 7. FAQ */}
+      <div id="faq" data-webild-section="FaqStickyBooking" data-webild-section-id="FaqStickyBooking-1" data-section="faq">
         <FaqStickyBooking
           titleQuiet="Inquiries & Terms"
           title="Business Policies & FAQ"
@@ -349,6 +340,7 @@ export default function HomePage() {
         />
       </div>
 
+      {/* 8. CONTACT */}
       <div id="contact-booking-card" data-webild-section="ContactBookingCard" data-webild-section-id="ContactBookingCard-1" data-section="contact-booking-card">
         <ContactBookingCard
           titleQuiet="Get in Touch"

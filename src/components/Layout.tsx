@@ -13,24 +13,32 @@ export default function Layout() {
           logoSrc={cbLogo}
           navItems={[
             {
+              name: "Projects",
+              href: "#work"
+            },
+            {
               name: "Services",
               href: "#services"
+            },
+            {
+              name: "About",
+              href: "#about"
             },
             {
               name: "Pricing",
               href: "#pricing"
             },
             {
-              name: "Work",
-              href: "#work"
+              name: "Process",
+              href: "#process"
             },
             {
-              name: "Process",
-              href: "#process-pill-steps"
+              name: "FAQ",
+              href: "#faq"
             }
           ]}
           cta={{
-            text: "Let's work together",
+            text: "Get an Estimate",
             href: "#contact-booking-card"
           }}
         />
@@ -69,20 +77,28 @@ export default function Layout() {
           socials={[]}
           links={[
             {
+              text: "Featured Projects",
+              href: "#work"
+            },
+            {
               text: "Services",
               href: "#services"
             },
             {
-              text: "Pricing",
+              text: "About Me",
+              href: "#about"
+            },
+            {
+              text: "Pricing & Estimator",
               href: "#pricing"
             },
             {
-              text: "Work",
-              href: "#work"
+              text: "Process",
+              href: "#process"
             },
             {
-              text: "Process",
-              href: "#process-pill-steps"
+              text: "FAQ & Policies",
+              href: "#faq"
             }
           ]}
           copyright="© 2026 Caedmon Beckwith. Independent Web Designer & Developer in Denver, CO."
