@@ -24,12 +24,21 @@ type NavbarPillCollapseProps = {
 const NAV_SPRING = { type: "spring", duration: 0.6, bounce: 0 } as const;
 const LINK_SPRING = { type: "spring", duration: 0.6, bounce: 0.2 } as const;
 
-const NavbarPillCollapse = ({ brand, logoSrc, avatarSrc, navItems, cta, menuText = "Open menu", closeText = "Close menu" }: NavbarPillCollapseProps) => {
+export default function NavbarPillCollapse({
+  brand,
+  logoSrc,
+  avatarSrc,
+  navItems,
+  cta,
+  menuText = "Open menu",
+  closeText = "Close menu"
+}: NavbarPillCollapseProps) {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
   const [desktop, setDesktop] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("#work");
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 880px)");
@@ -47,6 +56,23 @@ const NavbarPillCollapse = ({ brand, logoSrc, avatarSrc, navItems, cta, menuText
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+
+  // Active section tracking on scroll
+  useEffect(() => {
+    const sectionIds = navItems.map((item) => item.href.replace("#", "")).filter(Boolean);
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 200;
+      for (const id of sectionIds.reverse()) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveHref(`#${id}`);
+          break;
+        }
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [navItems]);
 
   useMotionValueEvent(scrollY, "change", (value) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -70,20 +96,22 @@ const NavbarPillCollapse = ({ brand, logoSrc, avatarSrc, navItems, cta, menuText
             transition={NAV_SPRING}
             style={{ borderRadius: 32 }}
             className={cn(
-              "pointer-events-auto flex h-14 max-w-full items-center gap-[clamp(1rem,3vw,3rem)] border border-border py-2 pl-2 pr-2 transition-colors duration-300",
-              glass ? "bg-[color-mix(in_srgb,var(--background)_55%,transparent)] backdrop-blur-md" : "bg-background",
+              "pointer-events-auto flex h-14 max-w-full items-center gap-[clamp(1rem,3vw,3rem)] border border-border py-2 pl-2 pr-2 transition-colors duration-300 shadow-md",
+              glass ? "bg-[color-mix(in_srgb,var(--background)_70%,transparent)] backdrop-blur-md" : "bg-background/90 backdrop-blur-sm"
             )}
           >
             <motion.a layout={!reduce ? "position" : false} transition={NAV_SPRING} href="#" aria-label={brand} className="group flex min-w-0 items-center gap-2.5 pl-0.5 pr-1 text-foreground">
               {logoSrc ? (
-                <motion.img
-                  src={logoSrc}
-                  alt="CB Logo"
-                  decoding="async"
-                  whileHover={{ scale: 1.08 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                  className="h-7 w-auto shrink-0 object-contain"
-                />
+                <div className="relative overflow-hidden rounded-lg p-0.5">
+                  <motion.img
+                    src={logoSrc}
+                    alt="CB Logo"
+                    decoding="async"
+                    whileHover={{ scale: 1.08 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                    className="h-7 w-auto shrink-0 object-contain"
+                  />
+                </div>
               ) : avatarSrc ? (
                 <img src={avatarSrc} alt="" decoding="async" className="size-8 shrink-0 rounded-full object-cover" />
               ) : null}
@@ -92,24 +120,41 @@ const NavbarPillCollapse = ({ brand, logoSrc, avatarSrc, navItems, cta, menuText
 
             {expanded ? (
               <motion.div layout={!reduce ? "position" : false} transition={NAV_SPRING} className="flex items-center gap-[clamp(0.75rem,1.4vw,1.25rem)]">
-                {navItems.map((item, index) => (
-                  <motion.a
-                    key={`${index}-${item.href}`}
-                    href={item.href}
-                    initial={reduce ? false : { opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ ...LINK_SPRING, delay: index * 0.1 }}
-                    className="whitespace-nowrap text-[length:var(--text-small)] font-semibold leading-[1.12] text-foreground transition-colors duration-300 hover:text-muted-foreground"
-                  >
-                    {item.name}
-                  </motion.a>
-                ))}
+                {navItems.map((item, index) => {
+                  const isActive = activeHref === item.href;
+                  return (
+                    <motion.a
+                      key={`${index}-${item.href}`}
+                      href={item.href}
+                      onClick={() => setActiveHref(item.href)}
+                      initial={reduce ? false : { opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ ...LINK_SPRING, delay: index * 0.08 }}
+                      className={cn(
+                        "relative py-1 whitespace-nowrap text-[length:var(--text-small)] font-semibold leading-[1.12] transition-colors duration-300",
+                        isActive ? "text-accent font-bold" : "text-foreground hover:text-muted-foreground"
+                      )}
+                    >
+                      {item.name}
+
+                      {/* Animated Cobalt Underline that follows active nav section */}
+                      {isActive && !reduce && (
+                        <motion.div
+                          layoutId="activeNavUnderline"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                          className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]"
+                        />
+                      )}
+                    </motion.a>
+                  );
+                })}
+
                 {cta && (
                   <motion.a
                     href={cta.href}
                     initial={reduce ? false : { opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ ...LINK_SPRING, delay: navItems.length * 0.1 }}
+                    transition={{ ...LINK_SPRING, delay: navItems.length * 0.08 }}
                     className="btn-secondary min-h-10 px-4"
                   >
                     {cta.text}
@@ -138,17 +183,23 @@ const NavbarPillCollapse = ({ brand, logoSrc, avatarSrc, navItems, cta, menuText
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
                 transition={NAV_SPRING}
-                className="pointer-events-auto mt-2 flex w-full max-w-[24rem] origin-top flex-col gap-1 rounded-[var(--radius-card)] border border-border bg-background p-3"
+                className="pointer-events-auto mt-2 flex w-full max-w-[24rem] origin-top flex-col gap-1 rounded-[var(--radius-card)] border border-border bg-background p-3 shadow-2xl"
               >
                 {navItems.map((item, index) => (
                   <motion.a
                     key={`${index}-${item.href}`}
                     href={item.href}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      setActiveHref(item.href);
+                      setOpen(false);
+                    }}
                     initial={reduce ? false : { opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ ...LINK_SPRING, delay: index * 0.05 }}
-                    className="rounded-[calc(var(--radius-card)-0.25rem)] px-3 py-2.5 text-[length:var(--text-h3)] font-medium leading-[1.15] tracking-[var(--heading-tracking)] text-foreground transition-colors duration-300 hover:bg-secondary"
+                    className={cn(
+                      "rounded-[calc(var(--radius-card)-0.25rem)] px-3 py-2.5 text-[length:var(--text-h3)] font-medium leading-[1.15] tracking-[var(--heading-tracking)] transition-colors duration-300",
+                      activeHref === item.href ? "bg-accent/15 text-accent font-semibold" : "text-foreground hover:bg-secondary"
+                    )}
                   >
                     {item.name}
                   </motion.a>
@@ -165,6 +216,4 @@ const NavbarPillCollapse = ({ brand, logoSrc, avatarSrc, navItems, cta, menuText
       </nav>
     </>
   );
-};
-
-export default NavbarPillCollapse;
+}

@@ -77,9 +77,9 @@ const ContactBookingCard = ({
                   name="name"
                   required
                   autoComplete="name"
-                  disabled={form.sent}
+                  disabled={form.sent || form.sending}
                   placeholder="Your Name"
-                  className="w-full min-w-0 border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] text-foreground outline-none transition-colors duration-300 focus:border-foreground disabled:opacity-60"
+                  className="w-full min-w-0 border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] text-foreground outline-none transition-all duration-300 focus:border-accent focus:ring-0 disabled:opacity-60"
                 />
               </motion.div>
               <motion.div {...slide(1)} className="flex min-w-0 flex-col gap-2">
@@ -92,9 +92,9 @@ const ContactBookingCard = ({
                   type="email"
                   required
                   autoComplete="email"
-                  disabled={form.sent}
+                  disabled={form.sent || form.sending}
                   placeholder=""
-                  className="w-full min-w-0 border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] text-foreground outline-none transition-colors duration-300 focus:border-foreground disabled:opacity-60"
+                  className="w-full min-w-0 border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] text-foreground outline-none transition-all duration-300 focus:border-accent focus:ring-0 disabled:opacity-60"
                 />
               </motion.div>
             </div>
@@ -107,15 +107,27 @@ const ContactBookingCard = ({
                 name="message"
                 required
                 rows={4}
-                disabled={form.sent}
+                disabled={form.sent || form.sending}
                 placeholder="Describe your project, website goals, or current setup..."
-                className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] leading-[1.4] text-foreground outline-none transition-colors duration-300 focus:border-foreground disabled:opacity-60"
+                className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] leading-[1.4] text-foreground outline-none transition-all duration-300 focus:border-accent focus:ring-0 disabled:opacity-60"
               />
             </motion.div>
             <motion.div {...slide(3)} className="flex min-h-11 flex-wrap items-center gap-x-6 gap-y-3">
-              <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary disabled:cursor-default disabled:opacity-60">
-                <Send className="size-4 shrink-0" strokeWidth={2} />
-                {form.sending ? sendingText : form.failed ? errorText : submitText}
+              <button
+                type="submit"
+                disabled={form.sent || form.sending}
+                aria-live="polite"
+                className={cn(
+                  "btn-primary inline-flex items-center gap-2 disabled:cursor-default disabled:opacity-60 transition-all",
+                  form.sent && "bg-emerald-600 hover:bg-emerald-600 text-white"
+                )}
+              >
+                {form.sending ? (
+                  <span className="size-4 animate-spin rounded-full border-2 border-primary-foreground border-t-transparent" />
+                ) : (
+                  <Send className="size-4 shrink-0" strokeWidth={2} />
+                )}
+                <span>{form.sending ? sendingText : form.sent ? "Message Sent!" : form.failed ? errorText : submitText}</span>
               </button>
               <AnimatePresence>
                 {form.sent && (
@@ -124,9 +136,19 @@ const ContactBookingCard = ({
                     initial={reduce ? false : { opacity: 0.001, filter: "blur(5px)", y: 10 }}
                     animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
                     transition={{ duration: slow, ease }}
-                    className="min-w-0 text-[length:var(--text-small)] leading-[1.4] text-muted-foreground [overflow-wrap:anywhere]"
+                    className="min-w-0 text-[length:var(--text-small)] font-semibold text-emerald-400 [overflow-wrap:anywhere]"
                   >
                     {successText}
+                  </motion.p>
+                )}
+                {form.failed && (
+                  <motion.p
+                    role="alert"
+                    initial={reduce ? false : { opacity: 0.001, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="min-w-0 text-[length:var(--text-small)] font-semibold text-destructive [overflow-wrap:anywhere]"
+                  >
+                    {errorText}
                   </motion.p>
                 )}
               </AnimatePresence>

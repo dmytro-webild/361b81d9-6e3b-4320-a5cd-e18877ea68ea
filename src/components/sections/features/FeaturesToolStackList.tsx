@@ -41,22 +41,51 @@ const FeaturesToolStackList = ({ titleQuiet, title, toolsLabel, tools = [], item
               <ul className="flex flex-wrap gap-2">
                 {tools.map((tool, i) => {
                   const iconOnly = Boolean(tool.logoSrc || tool.icon);
+                  const isAiTool = tool.name.toLowerCase().includes("ai") || tool.name.toLowerCase().includes("automation");
+
                   return (
                     <motion.li key={`${i}-${tool.name}`} {...slide(i)} className="group relative">
                       <div
                         tabIndex={iconOnly ? 0 : undefined}
                         aria-label={iconOnly ? tool.name : undefined}
                         className={cn(
-                          "kit-card flex h-[clamp(3rem,4vw,3.5rem)] items-center justify-center rounded-[calc(var(--radius-card)*0.75)] outline-none transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring",
+                          "kit-card relative flex h-[clamp(3rem,4vw,3.5rem)] items-center justify-center rounded-[calc(var(--radius-card)*0.75)] outline-none transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring overflow-hidden",
                           iconOnly ? "aspect-square" : "px-4",
+                          isAiTool && "border-accent/40 bg-accent/5 shadow-[0_0_15px_rgba(46,91,255,0.15)]"
                         )}
                       >
+                        {/* Animated Cobalt Pulse Line for AI & Automation Node */}
+                        {isAiTool && !reduce && (
+                          <motion.div
+                            animate={{ opacity: [0.3, 0.8, 0.3], scale: [0.95, 1.05, 0.95] }}
+                            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                            className="absolute inset-0 rounded-[calc(var(--radius-card)*0.75)] bg-gradient-to-r from-accent/0 via-accent/20 to-accent/0 pointer-events-none"
+                          />
+                        )}
+
                         {tool.logoSrc ? (
-                          <Media src={tool.logoSrc} alt="" loading="lazy" decoding="async" className="size-[45%] object-contain" />
+                          <Media src={tool.logoSrc} alt="" loading="lazy" decoding="async" className="size-[45%] object-contain relative z-10" />
                         ) : tool.icon ? (
-                          <Icon name={tool.icon} aria-hidden="true" className="size-[45%]" strokeWidth={1.75} />
+                          <div className="relative flex items-center justify-center z-10">
+                            <Icon name={tool.icon} aria-hidden="true" className={cn("size-5", isAiTool ? "text-accent" : "text-foreground")} strokeWidth={1.75} />
+                            {isAiTool && !reduce && (
+                              <motion.span
+                                animate={{ scale: [1, 2, 1], opacity: [0.8, 0, 0.8] }}
+                                transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+                                className="absolute size-2 rounded-full bg-accent"
+                              />
+                            )}
+                          </div>
                         ) : (
-                          <p className="whitespace-nowrap text-[length:var(--text-small)] font-semibold leading-none tracking-[-0.02em]">{tool.name}</p>
+                          <p className="whitespace-nowrap text-[length:var(--text-small)] font-semibold leading-none tracking-[-0.02em] relative z-10 flex items-center gap-1.5">
+                            {tool.name}
+                            {isAiTool && (
+                              <span className="relative flex size-2">
+                                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75" />
+                                <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                              </span>
+                            )}
+                          </p>
                         )}
                       </div>
                       {iconOnly && (
