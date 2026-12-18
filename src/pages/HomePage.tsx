@@ -300,8 +300,8 @@ export default function HomePage() {
             titleQuiet: "Direct access",
             title: "Get a Free Estimate",
             description: "Contact me today via call, email, or form. I reply within 24 hours with a scope-based estimate.",
-            imageSrc: "https://img.b2bpic.net/free-photo/modern-home-office-with-desktop-pc-monitor-displaying-business-analytics_482257-130255.jpg",
-            imageAlt: "Modern workspace monitor showing business tools",
+            imageSrc: "https://img.b2bpic.net/free-photo/unwell-leader-taking-painkiller-ease-pain-due-overload-burnout_482257-116824.jpg",
+            imageAlt: "Unwell leader taking a painkiller to ease the pain due to overload and burnout",
             cta: {
               text: "Let's work together",
               href: "#contact-booking-card"
