@@ -47,12 +47,12 @@ export default function HomePage() {
               alt: "Hustle Field Guide Atlas Edition cream interface"
             },
             {
-              src: "photo://modern retail e-commerce website store preview",
-              alt: "Retail and E-Commerce website template preview"
+              src: "https://img.b2bpic.net/free-psd/pop-up-shop-template-design_23-2150955485.jpg",
+              alt: "Pop up shop template design"
             },
             {
-              src: "photo://event venue rental booking website preview",
-              alt: "Events and Rentals website template preview"
+              src: "https://img.b2bpic.net/free-psd/flat-design-new-year-landing-page_23-2149932350.jpg",
+              alt: "Flat design new year landing page"
             }
           ]}
         />
@@ -167,8 +167,8 @@ export default function HomePage() {
               title: "Retail & E-Commerce",
               category: "Demonstration Template",
               description: "Storefront template with catalog and cart workflow.",
-              imageSrc: "photo://modern retail e-commerce website store preview",
-              imageAlt: "Retail & E-Commerce demonstration template preview",
+              imageSrc: "https://img.b2bpic.net/free-photo/female-customer-reviewing-clothes_482257-84194.jpg",
+              imageAlt: "Female customer reviewing clothes",
               href: "https://client-demo-03-retail-and-e-commerce-wi8t0z.freebuff.site",
               isDemo: true
             },
@@ -176,8 +176,8 @@ export default function HomePage() {
               title: "Events & Rentals",
               category: "Demonstration Template",
               description: "Space rental and venue booking presentation template.",
-              imageSrc: "photo://event venue rental booking website preview",
-              imageAlt: "Events & Rentals demonstration template preview",
+              imageSrc: "https://img.b2bpic.net/free-photo/traditional-spanish-food-world-tourism-day_23-2149114035.jpg",
+              imageAlt: "Traditional spanish food on world tourism day",
               href: "https://client-demo-06-events-and-rentals-5diddc.freebuff.site",
               isDemo: true
             },
@@ -185,8 +185,8 @@ export default function HomePage() {
               title: "Food & Hospitality",
               category: "Demonstration Template",
               description: "Restaurant web template with online menus and booking.",
-              imageSrc: "photo://restaurant food hospitality website preview",
-              imageAlt: "Food & Hospitality demonstration template preview",
+              imageSrc: "https://img.b2bpic.net/free-photo/person-eating-seaweed-snacks_23-2150519983.jpg",
+              imageAlt: "Person eating seaweed snacks",
               href: "https://client-demo-04-food-and-hospitality-r4gkyk.freebuff.site",
               isDemo: true
             }
