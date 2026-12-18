@@ -8,27 +8,26 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarPillCollapse
           brand="Caedmon Beckwith"
-          avatarSrc="https://images.pexels.com/photos/8727530/pexels-photo-8727530.jpeg?auto=compress&w=400"
           navItems={[
-            {
-              name: "Work",
-              href: "#work"
-            },
             {
               name: "Services",
               href: "#services"
             },
             {
-              name: "Process",
-              href: "#process-pill-steps"
-            },
-            {
               name: "Pricing",
               href: "#pricing"
+            },
+            {
+              name: "Work",
+              href: "#work"
+            },
+            {
+              name: "Process",
+              href: "#process-pill-steps"
             }
           ]}
           cta={{
-            text: "Start a Project",
+            text: "Let's work together",
             href: "#contact-booking-card"
           }}
         />
@@ -39,64 +38,51 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterCycleWordmark
           brand="Caedmon Beckwith"
-          titleLead="Let's"
+          titleLead="Let's build"
           cycleWords={[
-            "build",
-            "scale",
-            "launch"
+            "websites",
+            "tools",
+            "solutions"
           ]}
-          titleQuiet="a high-performing site together."
+          titleQuiet="that build your business."
           contacts={[
             {
               label: "Email",
-              text: "caedmon@beckwith.design",
-              href: "mailto:caedmon@beckwith.design"
+              text: "caedmonbeckwith@gmail.com",
+              href: "mailto:caedmonbeckwith@gmail.com"
             },
             {
-              label: "Call",
-              text: "+1 (303) 825-4100",
-              href: "tel:+13038254100"
+              label: "Phone",
+              text: "607-296-5438",
+              href: "tel:607-296-5438"
+            },
+            {
+              label: "Location & Service Area",
+              text: "Denver, CO • Remote Nationwide",
+              href: "#contact-booking-card"
             }
           ]}
-          socials={[
-            {
-              text: "LinkedIn",
-              href: "#"
-            },
-            {
-              text: "GitHub",
-              href: "#"
-            },
-            {
-              text: "Twitter",
-              href: "#"
-            }
-          ]}
+          socials={[]}
           links={[
-            {
-              text: "Work",
-              href: "#work"
-            },
             {
               text: "Services",
               href: "#services"
-            },
-            {
-              text: "Process",
-              href: "#process-pill-steps"
             },
             {
               text: "Pricing",
               href: "#pricing"
             },
             {
-              text: "Inquire",
-              href: "#contact-booking-card"
+              text: "Work",
+              href: "#work"
+            },
+            {
+              text: "Process",
+              href: "#process-pill-steps"
             }
           ]}
-          copyright="© 2026 Caedmon Beckwith. Denver, CO."
-          socialsLabel="Connect"
-          menuTitle="Site"
+          copyright="© 2026 Caedmon Beckwith. Independent Web Designer & Developer in Denver, CO."
+          menuTitle="Navigation"
         />
       </footer>
     </div>

@@ -1,4 +1,5 @@
 import HeroCardHand from "@/components/sections/hero/HeroCardHand";
+import AboutSection from "@/components/sections/about/AboutSection";
 import FeaturesToolStackList from "@/components/sections/features/FeaturesToolStackList";
 import GalleryCardHandGrid from "@/components/sections/gallery/GalleryCardHandGrid";
 import ProcessPillSteps from "@/components/sections/features/ProcessPillSteps";
@@ -13,22 +14,24 @@ export default function HomePage() {
     <>
       <LaunchfolioLoader
         name="Caedmon Beckwith"
-        role="Web Designer & Developer"
+        role="Independent Web Designer & Developer"
       />
 
       <div id="home" data-webild-section="HeroCardHand" data-webild-section-id="HeroCardHand-1" data-section="home" data-scene>
         <HeroCardHand
           introDelay={0.25}
-          availability="Open for New Projects"
+          availability="Accepting New Projects • Denver & Remote Nationwide"
           titleQuiet="I build websites"
           title="that build businesses."
-          descriptionLead="Independent web designer in Denver."
-          description="Crafting high-performance digital environments that qualify leads and drive growth."
+          descriptionLead="Independent web designer & developer in Denver, Colorado."
+          description="Combining modern development frameworks, AI-assisted development, and automation to build practical digital tools and websites for businesses nationwide."
           primaryButton={{
             text: "Explore My Work",
-            href: "#work",
-            avatarSrc: "https://img.b2bpic.net/free-photo/close-up-portrait-attractive-male-model-color-flash-light_158595-5113.jpg",
-            youText: "Caedmon Beckwith"
+            href: "#work"
+          }}
+          secondaryButton={{
+            text: "Free Consultation",
+            href: "#contact-booking-card"
           }}
           images={[
             {
@@ -37,41 +40,45 @@ export default function HomePage() {
             },
             {
               src: "https://img.b2bpic.net/free-photo/modern-home-office-with-desktop-pc-monitor-displaying-business-analytics_482257-130255.jpg",
-              alt: "computer monitor displaying business dashboard"
+              alt: "computer monitor displaying business analytics"
             },
             {
               src: "https://img.b2bpic.net/free-photo/ellipsis-three-dots-icon-left-side-with-white-background_187299-40040.jpg",
-              alt: "computer monitor displaying data charts"
+              alt: "clean interface layout"
             },
             {
               src: "https://img.b2bpic.net/free-photo/modern-laptop-with-blank-white-screen-isolated-black-background-close-up_169016-62684.jpg",
-              alt: "modern laptop with blank white screen"
+              alt: "modern laptop showcasing responsive web design"
             }
           ]}
         />
       </div>
 
+      <div id="about" data-webild-section="AboutSection" data-webild-section-id="AboutSection-1" data-section="about">
+        <AboutSection />
+      </div>
+
       <div id="services" data-webild-section="FeaturesToolStackList" data-webild-section-id="FeaturesToolStackList-1" data-section="services">
         <FeaturesToolStackList
-          titleQuiet="Featured Work"
-          title="Problem-Oriented Design"
-          toolsLabel="Technical Stack"
+          titleQuiet="Capabilities"
+          title="Practical Digital Solutions"
+          toolsLabel="Development & Tooling"
           tools={[
-            {
-              name: "Figma",
-              icon: "figma"
-            },
-            {
-              name: "Next.js",
-              icon: "code-2"
-            },
             {
               name: "TypeScript",
               icon: "terminal"
             },
             {
-              name: "Tailwind",
+              name: "React",
+              icon: "code-2"
+            },
+            {
+              name: "Tailwind CSS",
               icon: "layout"
+            },
+            {
+              name: "AI & Automation",
+              icon: "cpu"
             },
             {
               name: "Analytics",
@@ -85,7 +92,7 @@ export default function HomePage() {
           items={[
             {
               title: "Revora AI Booking",
-              description: "Automated appointment booking and customer management designed to eliminate churn during client onboarding.",
+              description: "Automated appointment booking and customer management designed to simplify scheduling and client onboarding.",
               icon: "calendar-check",
               href: "#work"
             },
@@ -103,7 +110,7 @@ export default function HomePage() {
             },
             {
               title: "Handsfree Control",
-              description: "Focused command architecture built with a zero-leak data philosophy and clean user experience.",
+              description: "Private command architecture built with a zero-leak data philosophy and clean user experience.",
               icon: "shield-check",
               href: "#work"
             }
@@ -113,7 +120,7 @@ export default function HomePage() {
 
       <div id="work" data-webild-section="GalleryCardHandGrid" data-webild-section-id="GalleryCardHandGrid-1" data-section="work" data-scene data-gallery>
         <GalleryCardHandGrid
-          titleQuiet="Selected Works"
+          titleQuiet="Portfolio"
           title="Featured Projects"
           items={[
             {
@@ -147,7 +154,7 @@ export default function HomePage() {
           ]}
           viewAll={{
             text: "Explore All Work",
-            href: "#work"
+            href: "#contact-booking-card"
           }}
         />
       </div>
@@ -156,28 +163,28 @@ export default function HomePage() {
         <ProcessPillSteps
           titleQuiet="Methodology"
           title="Execution Framework"
-          descriptionLead="Built for measurable performance."
-          description="A disciplined design process engineered to convert visitors into qualified business leads with clarity."
+          descriptionLead="Built for speed, clarity, and performance."
+          description="A disciplined design process engineered to transform visitors into qualified business leads with approachable design."
           ariaLabel="Development process steps"
           items={[
             {
-              title: "Discovery & Alignment",
-              description: "We analyze business targets, audience intent, and conversion priorities before drawing a single grid line.",
+              title: "Discovery & Free Estimate",
+              description: "We analyze your business targets, audience needs, and operational workflow to provide a clear starting estimate.",
               icon: "Target"
             },
             {
-              title: "Editorial Architecture",
-              description: "Establishing custom typography, deliberate whitespace, and structured content models tailored to your brand.",
+              title: "Content & Editorial Design",
+              description: "Structuring custom typography, clean spacing, and modern UI components tailored to your brand goals.",
               icon: "Layout"
             },
             {
-              title: "High Speed Build",
-              description: "Developing clean, lightweight code that loads instantly and ranks reliably across search engines.",
+              title: "Modern Build & Automation",
+              description: "Writing lightweight, responsive code with automated form handling, fast page loads, and solid SEO fundamentals.",
               icon: "Code2"
             },
             {
-              title: "Launch & Growth",
-              description: "Deploying with complete tracking, seamless form integrations, and ongoing conversion optimizations.",
+              title: "Launch & Optional Support",
+              description: "Deploying your site with full mobile responsiveness, verified forms, and optional ongoing monthly maintenance.",
               icon: "Rocket"
             }
           ]}
@@ -186,143 +193,117 @@ export default function HomePage() {
 
       <div id="pricing" data-webild-section="PricingTiltedCard" data-webild-section-id="PricingTiltedCard-1" data-section="pricing">
         <PricingTiltedCard
-          titleQuiet="Transparent investment."
-          title="High-impact web design."
-          noteLead="Direct senior designer access."
-          note="Every site is custom crafted in Denver to turn qualified visitors into loyal clients."
-          pitch={{
-            badge: "Availability",
-            quiet: "Direct engagement with",
-            text: "one dedicated designer and lead engineer.",
-            status: "1 client slot open",
-            title: "Reserve your build",
-            description: "Fixed-timeline website design and development with focus on speed, structure, and direct business results."
-          }}
-          plan={{
-            name: "Full Website Sprint",
-            descriptionLead: "Complete custom website build.",
-            description: "End-to-end design, editorial typography, mobile optimization, and conversion engineering tailored for your business.",
-            price: "$6,800",
-            period: "flat rate",
-            features: [
-              "Custom editorial design",
-              "Responsive mobile layout",
-              "Performance optimization",
-              "Technical SEO foundation",
-              "Content management setup",
-              "Two-week turnaround"
-            ],
-            cta: {
-              text: "Start a Project",
-              href: "#contact-booking-card"
+          titleQuiet="Transparent Investment"
+          title="Services & Starting Estimates"
+          noteLead="All prices are starting estimates."
+          note="Final project cost is subject to scope. Free initial consultations and estimates for all projects."
+          services={[
+            {
+              name: "Landing Pages",
+              price: "$199",
+              description: "High-conversion single page designed to present your offer clearly and generate business inquiries."
+            },
+            {
+              name: "Website Redesigns",
+              price: "$299",
+              description: "Modern overhaul of your current site to improve performance, mobile layout, and visual identity."
+            },
+            {
+              name: "Business Websites",
+              price: "$399",
+              description: "Multi-page website establishing a polished digital presence for local businesses and services."
+            },
+            {
+              name: "Professional Websites",
+              price: "$699",
+              description: "Comprehensive site with detailed service breakdowns, editorial layout, and conversion structure.",
+              recommended: true
+            },
+            {
+              name: "Booking Websites",
+              price: "$899",
+              description: "Integrated online scheduling and automated client booking workflows for service providers."
+            },
+            {
+              name: "E-commerce",
+              price: "$1,199",
+              description: "Full online storefront with product catalog, shopping cart experience, and secure checkout."
+            },
+            {
+              name: "Custom Web Applications",
+              price: "$1,499",
+              description: "Tailored web tools, dashboards, and automated workflows engineered for your business operations."
             }
-          }}
-          altPlan={{
-            name: "Design Audit",
-            descriptionLead: "Strategy & performance review.",
-            description: "Thorough breakdown of your current site with recommendations to improve conversions and typography.",
-            features: [
-              "Full website UX teardown",
-              "Conversion bottleneck review",
-              "Actionable wireframe ideas",
-              "60-minute strategy session"
-            ],
-            cta: {
-              text: "Request Audit",
-              href: "#contact-booking-card"
+          ]}
+          maintenancePlans={[
+            {
+              name: "Essential Maintenance",
+              price: "$29",
+              description: "Basic checks and minor fixes.",
+              features: [
+                "Regular site availability checks",
+                "Minor content & layout fixes",
+                "Basic security scanning",
+                "Monthly status summary"
+              ]
+            },
+            {
+              name: "Professional Maintenance",
+              price: "$59",
+              description: "Updates and proactive maintenance.",
+              features: [
+                "Priority update requests",
+                "Framework & dependency updates",
+                "Performance optimization",
+                "Backup & uptime monitoring"
+              ]
             }
-          }}
+          ]}
         />
       </div>
 
-      <div id="testimonial-quote-grid-1" data-webild-section="TestimonialQuoteGrid" data-webild-section-id="TestimonialQuoteGrid-1" data-section="testimonial-quote-grid-1">
+      <div id="principles" data-webild-section="TestimonialQuoteGrid" data-webild-section-id="TestimonialQuoteGrid-1" data-section="principles">
         <TestimonialQuoteGrid
-          titleQuiet="Client feedback"
-          title="Built for impact."
-          proofLabel="2x Conversion Rate"
-          items={[
-            {
-              quote: "The most professional, conversion-focused interface we've ever launched. Absolute precision.",
-              highlight: "Absolute precision.",
-              name: "Callum Henderson",
-              role: "Client Success Lead, Revora AI",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-joyful-businessman-classic-black-jacket-white-shirt-with-wireless-earphones-happily-looking-camera-with-laptop-hands-outdoor_574295-5820.jpg",
-              imageAlt: "Young joyful businessman in classic black jacket and white shirt with wireless earphones happily looking in camera with laptop in hands outdoor"
-            },
-            {
-              quote: "Caedmon turned our complex directory into a clean editorial experience. Our search traffic doubled in weeks.",
-              highlight: "clean editorial experience.",
-              name: "Leah Brooks",
-              role: "Founder, Hustle Field Guide",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-woman-with-coffee-cup_23-2149412558.jpg",
-              imageAlt: "Medium shot smiley woman with coffee cup"
-            },
-            {
-              quote: "The asymmetric layout and high contrast design immediately set us apart from standard sales platforms.",
-              highlight: "immediately set us apart",
-              name: "Connor Shaw",
-              role: "Product Lead, Signal Quarry",
-              imageSrc: "https://img.b2bpic.net/free-photo/handsome-businesman-summer-city_1157-25619.jpg",
-              imageAlt: "Handsome businesman in a summer city"
-            },
-            {
-              quote: "Working directly with an independent developer in Denver delivered better speed and quality than any agency.",
-              highlight: "delivered better speed and quality",
-              name: "Katie Sullivan",
-              role: "Operations Lead, Handsfree",
-              imageSrc: "https://img.b2bpic.net/free-photo/business-woman-with-headsets-working-with-computer-office-customer-service-assistant-working-officewoman-operator-working-with-headsets-laptop-telemarketing-customer-service-callcenter_657921-1735.jpg",
-              imageAlt: "Business woman with headsets working with computer at office Customer service assistant working in officewoman operator working with headsets and laptop at telemarketing customer service callcenter"
-            },
-            {
-              quote: "Every detail was calculated to drive booked consultations. The mobile typography is remarkably crisp.",
-              highlight: "drive booked consultations.",
-              name: "Andre Barnes",
-              role: "Principal, Denver Design Co",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-posing-near-window_23-2148718061.jpg",
-              imageAlt: "Medium shot man posing near window"
-            },
-            {
-              quote: "Our new site communicates our value instantly. High performance design that actually builds the business.",
-              highlight: "communicates our value instantly.",
-              name: "Imogen Hughes",
-              role: "Founder, Highline Studio",
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-businesswoman-posing-with-notepad-outdoors_23-2148692468.jpg",
-              imageAlt: "Front view of businesswoman posing with notepad outdoors"
-            }
-          ]}
+          titleQuiet="Core Principles"
+          title="Why Work With an Independent Developer"
+          proofLabel="Direct Collaboration"
         />
       </div>
 
       <div id="contact" data-webild-section="FaqStickyBooking" data-webild-section-id="FaqStickyBooking-1" data-section="contact">
         <FaqStickyBooking
-          titleQuiet="Inquiry"
-          title="Common Questions"
+          titleQuiet="Inquiries & FAQ"
+          title="Frequently Asked Questions"
           items={[
             {
-              title: "What is the typical timeline for a custom site?",
-              description: "Most custom projects take 4 to 8 weeks from strategic kickoff to launch, depending on scope and business goals."
+              title: "What services do you offer and what are your starting prices?",
+              description: "I offer custom web design and development starting at $199 for Landing Pages, $299 for Redesigns, $399 for Business Websites, $699 for Professional Websites, $899 for Booking Websites, $1,199 for E-commerce, and $1,499 for Custom Web Applications. All prices are starting estimates subject to project scope."
             },
             {
-              title: "Can we meet in person in Denver?",
-              description: "Yes, I am based in Denver, Colorado and always open to local client meetings for strategy sessions."
+              title: "Do you offer ongoing monthly website maintenance?",
+              description: "Yes, I offer two optional monthly plans: Essential ($29/month) for basic checks and minor fixes, and Professional ($59/month) for regular software updates, performance checks, and proactive maintenance."
             },
             {
-              title: "Do you offer ongoing maintenance and support?",
-              description: "Yes, I provide dedicated support and maintenance packages for all launched websites to ensure continuous high performance."
+              title: "Are you available for remote projects outside Colorado?",
+              description: "Yes! I am based in Denver, Colorado and work with small businesses and clients remotely nationwide. Local clients in Denver can also meet in person for strategic kickoff sessions."
             },
             {
-              title: "How do concept demos transition into a final build?",
-              description: "You select your business goal, explore the tailored layout concept, and we build your site around proven conversion patterns."
+              title: "How do free consultations and estimates work?",
+              description: "Every project starts with a free, no-obligation consultation. We discuss your business goals, required functionality, and timeline, and I provide a clear, scope-based starting estimate."
+            },
+            {
+              title: "How does your background with Doorstep Detailing help my website?",
+              description: "Having founded and operated my own mobile detailing business, Doorstep Detailing, I understand client communication, scheduling bottlenecks, and marketing realities firsthand. I build websites that solve practical operational challenges."
             }
           ]}
           booking={{
             titleQuiet: "Direct access",
-            title: "Start your project today.",
-            description: "Schedule a conversation to review your goals and build a conversion-driven website.",
-            imageSrc: "https://img.b2bpic.net/free-photo/portrait-asmr-artist-uses-quality-mic-studio-anti-stress-video_482257-124195.jpg",
-            imageAlt: "Portrait of ASMR artist uses quality mic in studio to do anti stress video",
+            title: "Get a Free Estimate",
+            description: "Contact me today via call, email, or form. I reply within 24 hours with a scope-based estimate.",
+            imageSrc: "https://img.b2bpic.net/free-photo/modern-home-office-with-desktop-pc-monitor-displaying-business-analytics_482257-130255.jpg",
+            imageAlt: "Modern workspace monitor showing business tools",
             cta: {
-              text: "Start a Project",
+              text: "Let's work together",
               href: "#contact-booking-card"
             }
           }}
@@ -331,21 +312,20 @@ export default function HomePage() {
 
       <div id="contact-booking-card" data-webild-section="ContactBookingCard" data-webild-section-id="ContactBookingCard-1" data-section="contact-booking-card">
         <ContactBookingCard
-          title="Build Something Like This"
+          titleQuiet="Get in Touch"
+          title="Let's work together"
           fields={{
-            name: "Full Name",
-            email: "Email Address",
-            message: "Tell me about your business and goals"
+            name: "Name",
+            email: "Email",
+            message: "Tell me about your project"
           }}
-          submitText="Submit Inquiry"
+          submitText="Send message"
           successText="Inquiry received. I will reply within 24 hours."
           sendingText="Sending inquiry..."
           errorText="Submission failed. Please try again."
-          cardTitle="Schedule Discovery Call"
-          cta={{
-            text: "Schedule Discovery",
-            href: "#contact"
-          }}
+          cardQuiet="Direct Contact"
+          cardTitle="Caedmon Beckwith"
+          cardDescription="Independent Web Designer & Developer in Denver, Colorado. Available for remote projects nationwide."
         />
       </div>
     </>

@@ -1,12 +1,11 @@
 import { useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { CalendarCheck } from "lucide-react";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion, usePreloadImages } from "@/components/kit/kitMotion";
 import LaunchfolioTwoTone from "@/components/kit/LaunchfolioTwoTone";
 import { lfSlide } from "@/components/kit/launchfolioReveal";
-import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -25,9 +24,6 @@ type ContactBookingCardProps = {
   cardQuiet?: string;
   cardTitle?: string;
   cardDescription?: string;
-  cta?: { text: string; href: string };
-  imageSrc?: string;
-  imageAlt?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -35,20 +31,17 @@ type ContactBookingCardProps = {
 const defaults = { name: "Name", email: "Email", message: "Tell me about your project" };
 
 const ContactBookingCard = ({
-  titleQuiet,
+  titleQuiet = "Inquiries",
   title = "Let's work together",
   fields = defaults,
   submitText = "Send message",
-  successText = "Thank you, I will be in touch soon.",
+  successText = "Inquiry received. I will reply within 24 hours.",
   sendingText = "Sending...",
-  errorText = "Not sent, please try again",
+  errorText = "Submission failed. Please try again.",
   onSubmit,
-  cardQuiet,
-  cardTitle = "Book a call",
-  cardDescription,
-  cta = { text: "Pick a time", href: "#contact" },
-  imageSrc = "https://images.pexels.com/photos/8727530/pexels-photo-8727530.jpeg?auto=compress&w=800",
-  imageAlt = "",
+  cardQuiet = "Direct Contact",
+  cardTitle = "Caedmon Beckwith",
+  cardDescription = "Independent Web Designer & Developer in Denver, Colorado. Available for remote projects nationwide.",
   ariaLabel,
   className,
 }: ContactBookingCardProps) => {
@@ -85,6 +78,7 @@ const ContactBookingCard = ({
                   required
                   autoComplete="name"
                   disabled={form.sent}
+                  placeholder="Your Name"
                   className="w-full min-w-0 border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] text-foreground outline-none transition-colors duration-300 focus:border-foreground disabled:opacity-60"
                 />
               </motion.div>
@@ -99,6 +93,7 @@ const ContactBookingCard = ({
                   required
                   autoComplete="email"
                   disabled={form.sent}
+                  placeholder=""
                   className="w-full min-w-0 border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] text-foreground outline-none transition-colors duration-300 focus:border-foreground disabled:opacity-60"
                 />
               </motion.div>
@@ -111,13 +106,15 @@ const ContactBookingCard = ({
                 id={`${uid}-message`}
                 name="message"
                 required
-                rows={5}
+                rows={4}
                 disabled={form.sent}
+                placeholder="Describe your project, website goals, or current setup..."
                 className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] leading-[1.4] text-foreground outline-none transition-colors duration-300 focus:border-foreground disabled:opacity-60"
               />
             </motion.div>
             <motion.div {...slide(3)} className="flex min-h-11 flex-wrap items-center gap-x-6 gap-y-3">
               <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-primary disabled:cursor-default disabled:opacity-60">
+                <Send className="size-4 shrink-0" strokeWidth={2} />
                 {form.sending ? sendingText : form.failed ? errorText : submitText}
               </button>
               <AnimatePresence>
@@ -141,23 +138,49 @@ const ContactBookingCard = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: slow, ease, delay: 0.15 }}
-            className="kit-card flex min-w-0 flex-col items-start p-[clamp(1.5rem,2.6vw,2rem)]"
+            className="kit-card flex min-w-0 flex-col justify-between p-[clamp(1.5rem,2.6vw,2rem)]"
           >
-            <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="size-16 shrink-0 rounded-full object-cover" />
-            <LaunchfolioTwoTone
-              as="h3"
-              quiet={cardQuiet}
-              strong={cardTitle}
-              className="mt-[clamp(1.5rem,3vw,2.5rem)] text-[length:var(--text-h3)] leading-[1.15] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)]"
-            />
-            {cardDescription && (
-              <p className="mt-4 max-w-[26rem] text-[length:var(--text-small)] leading-[1.6] text-muted-foreground [overflow-wrap:anywhere]">{cardDescription}</p>
-            )}
-            <div className="mt-auto w-full pt-[clamp(1.75rem,3vw,2.5rem)]">
-              <a href={cta.href} className="btn-primary w-full sm:w-auto">
-                <CalendarCheck aria-hidden="true" className="size-4 shrink-0" strokeWidth={2} />
-                {cta.text}
-              </a>
+            <div>
+              <LaunchfolioTwoTone
+                as="h3"
+                quiet={cardQuiet}
+                strong={cardTitle}
+                className="text-[length:var(--text-h3)] leading-[1.15] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)]"
+              />
+              <p className="mt-4 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">{cardDescription}</p>
+
+              <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6">
+                <a
+                  href="mailto:caedmonbeckwith@gmail.com"
+                  className="group flex items-center gap-3 text-[length:var(--text-body)] font-medium transition-colors hover:text-accent"
+                >
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary group-hover:bg-accent/10">
+                    <Mail className="size-4.5 text-foreground group-hover:text-accent" strokeWidth={2} />
+                  </div>
+                  <span className="truncate">caedmonbeckwith@gmail.com</span>
+                </a>
+
+                <a
+                  href="tel:607-296-5438"
+                  className="group flex items-center gap-3 text-[length:var(--text-body)] font-medium transition-colors hover:text-accent"
+                >
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary group-hover:bg-accent/10">
+                    <Phone className="size-4.5 text-foreground group-hover:text-accent" strokeWidth={2} />
+                  </div>
+                  <span>607-296-5438</span>
+                </a>
+
+                <div className="flex items-center gap-3 text-[length:var(--text-body)] font-medium text-muted-foreground">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary">
+                    <MapPin className="size-4.5 text-foreground" strokeWidth={2} />
+                  </div>
+                  <span>Denver, Colorado • Remote Nationwide</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 rounded-lg bg-secondary/50 p-3 text-[length:var(--text-label)] text-muted-foreground">
+              Free initial consultations and scope estimates for every inquiry.
             </div>
           </motion.div>
         </div>
