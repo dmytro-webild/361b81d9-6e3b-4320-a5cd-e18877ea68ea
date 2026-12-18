@@ -1,12 +1,26 @@
 import { Outlet } from "react-router-dom";
+import { motion, useScroll, useSpring } from "motion/react";
 import NavbarPillCollapse from "@/components/navbars/NavbarPillCollapse";
 import FooterCycleWordmark from "@/components/sections/footer/FooterCycleWordmark";
 
 export default function Layout() {
   const cbLogo = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332161-o7pckeej.png";
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="square" data-card="outline" data-pattern="none">
+      {/* Thin Cobalt Scroll Progress Line */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 z-[100] h-[2.5px] origin-left bg-accent shadow-[0_0_10px_var(--accent)]"
+      />
+
       <header data-webild-section="Header">
         <NavbarPillCollapse
           brand="Caedmon Beckwith"
@@ -43,9 +57,11 @@ export default function Layout() {
           }}
         />
       </header>
+
       <main className="flex-grow" data-button="square" data-card="outline" data-pattern="none">
         <Outlet />
       </main>
+
       <footer data-webild-section="Footer" data-section="footer">
         <FooterCycleWordmark
           brand="Caedmon Beckwith"

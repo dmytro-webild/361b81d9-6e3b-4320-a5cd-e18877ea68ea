@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import { motion, useReducedMotion, AnimatePresence } from "motion/react";
+import { ChevronLeft, ChevronRight, Maximize2, MoveHorizontal } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import LaunchfolioTwoTone from "@/components/kit/LaunchfolioTwoTone";
@@ -9,26 +10,13 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const EASE: [number, number, number, number] = [0.4, 0, 0.2, 1];
 
-const HAND: Record<number, [number, number, number][]> = {
-  1: [[0, 0, 5]],
-  2: [
-    [-0.09, -0.06, -6],
-    [0.1, 0.07, 8],
-  ],
-  3: [
-    [-0.1, -0.12, 8],
-    [0.14, -0.06, 14],
-    [-0.04, 0.13, -5],
-  ],
-  4: [
-    [-0.01, -0.16, 10],
-    [0.16, -0.17, 15],
-    [-0.16, 0.06, -5],
-    [0.01, 0.15, 5],
-  ],
+type HandImage = {
+  src: string;
+  alt?: string;
+  title?: string;
+  category?: string;
 };
 
-type HandImage = { src: string; alt?: string };
 type Button = { text: string; href: string };
 
 type HeroCardHandProps = {
@@ -45,7 +33,15 @@ type HeroCardHandProps = {
   className?: string;
 };
 
-const HeroCardHand = ({
+// Base 3D Stack positions for fan-out effect
+const STACK_POSES: { x: number; y: number; rotate: number; zIndex: number; scale: number }[] = [
+  { x: 0, y: 0, rotate: 0, zIndex: 30, scale: 1 },
+  { x: 28, y: -12, rotate: 7, zIndex: 20, scale: 0.94 },
+  { x: -28, y: -20, rotate: -7, zIndex: 10, scale: 0.88 },
+  { x: 48, y: -30, rotate: 12, zIndex: 5, scale: 0.82 },
+];
+
+export default function HeroCardHand({
   availability,
   titleQuiet,
   title,
@@ -57,20 +53,66 @@ const HeroCardHand = ({
   introDelay = 0,
   ariaLabel,
   className,
-}: HeroCardHandProps) => {
+}: HeroCardHandProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const [paired, setPaired] = useState(false);
-  const hand = images.slice(0, 4);
-  const poses = HAND[hand.length] ?? [];
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    const grid = document.querySelector("[data-card-hand-grid]");
-    setPaired(!!el && !!grid && !!(el.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING));
-  }, []);
+  // Stack ordering state
+  const [cards, setCards] = useState(() =>
+    images.slice(0, 4).map((img, i) => ({
+      ...img,
+      id: `hero-card-${i}`,
+      originalIndex: i,
+    }))
+  );
 
-  const fade = (delay: number) => (reduce ? {} : { initial: { opacity: 0.001 }, animate: { opacity: 1 }, transition: { duration: 0.6, ease: EASE, delay: introDelay + delay } });
+  const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
+
+  // Pointer position for 3D tilt
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setMousePos({ x: x * 15, y: y * -15 });
+  };
+
+  const handlePointerLeave = () => {
+    setMousePos({ x: 0, y: 0 });
+    setActiveHoverId(null);
+  };
+
+  // Reorder stack: move top to back or vice versa
+  const cycleNext = () => {
+    setCards((prev) => {
+      const next = [...prev];
+      const top = next.shift();
+      if (top) next.push(top);
+      return next;
+    });
+  };
+
+  const cyclePrev = () => {
+    setCards((prev) => {
+      const next = [...prev];
+      const last = next.pop();
+      if (last) next.unshift(last);
+      return next;
+    });
+  };
+
+  const fade = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0.001, y: 15 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.5, ease: EASE, delay: introDelay + delay },
+        };
 
   return (
     <section
@@ -78,12 +120,20 @@ const HeroCardHand = ({
       data-card-hand
       data-intro-delay={introDelay}
       aria-label={ariaLabel ?? [titleQuiet, title].filter(Boolean).join(" ")}
-      className={cn("relative overflow-x-clip border-b border-border pb-[var(--section-space)] pt-[clamp(7.5rem,11vw,9.5rem)] text-foreground", className)}
+      className={cn(
+        "relative overflow-x-clip border-b border-border pb-[var(--section-space)] pt-[clamp(7.5rem,11vw,9.5rem)] text-foreground",
+        className
+      )}
     >
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 items-center gap-[clamp(3rem,6vw,4rem)] lg:grid-cols-[1.15fr_1fr] lg:gap-[clamp(1rem,2vw,2rem)]">
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 items-center gap-[clamp(3rem,6vw,4rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-[clamp(1.5rem,3vw,3rem)]">
+        {/* Left Column: Text & CTAs */}
         <div className="flex min-w-0 flex-col items-start">
           {availability && (
-            <motion.div {...fade(0.4)} data-hero-pill className="mb-[clamp(1.25rem,2vw,1.75rem)] inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-card py-1.5 pl-2.5 pr-3">
+            <motion.div
+              {...fade(0.1)}
+              data-hero-pill
+              className="mb-[clamp(1.25rem,2vw,1.75rem)] inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-card/80 backdrop-blur-sm py-1.5 pl-2.5 pr-3 shadow-sm"
+            >
               <div aria-hidden="true" className="relative size-2 shrink-0">
                 <motion.div
                   animate={reduce ? undefined : { transform: ["scale(1)", "scale(2.4)"], opacity: [0.45, 0] }}
@@ -96,14 +146,22 @@ const HeroCardHand = ({
             </motion.div>
           )}
 
-          <LaunchfolioTwoTone as="h1" quiet={titleQuiet} strong={title} onLoad delay={introDelay + 0.2} className="max-w-[12em] text-[length:var(--text-h1)] leading-[0.95]" />
+          {/* Headline Line by Line */}
+          <LaunchfolioTwoTone
+            as="h1"
+            quiet={titleQuiet}
+            strong={title}
+            onLoad
+            delay={introDelay + 0.15}
+            className="max-w-[12em] text-[length:var(--text-h1)] leading-[0.95]"
+          />
 
           {(descriptionLead || description) && (
             <motion.div
               initial={reduce ? false : { opacity: 0.001, filter: "blur(5px)", y: 10 }}
               animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: introDelay + 0.55 }}
-              className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[24rem] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground [overflow-wrap:anywhere]"
+              transition={{ duration: 0.6, ease: EASE, delay: introDelay + 0.35 }}
+              className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[26rem] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground [overflow-wrap:anywhere]"
             >
               {descriptionLead && <p className="inline font-semibold text-foreground">{descriptionLead}</p>}
               {descriptionLead && description && " "}
@@ -112,21 +170,15 @@ const HeroCardHand = ({
           )}
 
           {(primaryButton || secondaryButton) && (
-            <motion.div {...fade(0.4)} className="mt-[clamp(1.75rem,3vw,2.25rem)] flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <motion.div {...fade(0.45)} className="mt-[clamp(1.75rem,3vw,2.25rem)] flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               {primaryButton && (
                 <a href={primaryButton.href} data-hero-button className={cn("btn-primary group w-full sm:w-auto", primaryButton.avatarSrc && "pl-2.5")}>
                   {primaryButton.avatarSrc && (
                     <div className="flex shrink-0 items-center">
                       <Media src={primaryButton.avatarSrc} alt="" decoding="async" className="relative z-[1] size-6 shrink-0 rounded-full object-cover" />
-                      <p
-                        aria-hidden="true"
-                        className="flex h-6 w-0 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-foreground text-[0.5625rem] font-semibold leading-none tracking-[-0.02em] text-primary opacity-0 transition-[width,margin,opacity] duration-[400ms] ease-[var(--ease-out)] group-hover:-ml-1.5 group-hover:w-6 group-hover:opacity-100"
-                      >
-                        {primaryButton.youText ?? "You"}
-                      </p>
                     </div>
                   )}
-                  {primaryButton.avatarSrc ? <p>{primaryButton.text}</p> : primaryButton.text}
+                  <span>{primaryButton.text}</span>
                 </a>
               )}
               {secondaryButton && (
@@ -138,31 +190,149 @@ const HeroCardHand = ({
           )}
         </div>
 
-        <div data-card-hand-slot className="relative mx-auto aspect-[5/4] w-full max-w-[28rem] lg:max-w-none">
+        {/* Right Column: Interactive 3D Card Stack */}
+        <div
+          ref={containerRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          className="relative mx-auto flex aspect-[4/3] w-full max-w-[32rem] flex-col items-center justify-center lg:max-w-none select-none"
+        >
+          {/* Card Stack Container */}
           <motion.div
-            initial={reduce ? false : { opacity: 0.001, scale: 0.8, y: 200 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE, delay: introDelay }}
-            aria-hidden={paired && !reduce ? true : undefined}
-            className={cn("absolute inset-0", paired && !reduce && "lg:invisible")}
+            style={
+              reduce
+                ? undefined
+                : {
+                    rotateX: mousePos.y,
+                    rotateY: mousePos.x,
+                    perspective: 1000,
+                  }
+            }
+            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+            className="relative aspect-[4/3] w-[88%] sm:w-[82%] max-w-[28rem]"
           >
-            {hand.map((image, index) => {
-              const [x, y, rotate] = poses[index];
-              return (
-                <div
-                  key={`${index}-${image.src}`}
-                  style={{ left: `${50 + x * 100 - 35}%`, top: `${50 + y * 100}%`, zIndex: hand.length - index, transform: `translateY(-50%) rotate(${rotate}deg)` }}
-                  className="absolute aspect-[4/3] w-[70%] overflow-hidden rounded-[var(--radius-image)] shadow-[0_0_0_6px_var(--card),0_24px_48px_-16px_color-mix(in_srgb,var(--foreground)_28%,transparent)]"
-                >
-                  <Media src={image.src} alt={image.alt ?? ""} loading="eager" decoding="async" className="size-full object-cover" />
-                </div>
-              );
-            })}
+            <AnimatePresence mode="popLayout">
+              {cards.map((card, index) => {
+                const pose = STACK_POSES[index] || STACK_POSES[STACK_POSES.length - 1];
+                const isHovered = activeHoverId === card.id;
+                const isTop = index === 0;
+
+                return (
+                  <motion.div
+                    key={card.id}
+                    layout={!reduce}
+                    initial={reduce ? false : { opacity: 0, scale: 0.8, y: 100 }}
+                    animate={{
+                      opacity: 1,
+                      scale: isHovered ? pose.scale * 1.05 : pose.scale,
+                      x: pose.x,
+                      y: isHovered ? pose.y - 14 : pose.y,
+                      rotate: isHovered ? 0 : pose.rotate,
+                      zIndex: isHovered ? 40 : pose.zIndex,
+                    }}
+                    exit={{ opacity: 0, scale: 0.7, y: -80, rotate: -15 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 24,
+                    }}
+                    drag={isTop ? "x" : false}
+                    dragConstraints={{ left: -100, right: 100 }}
+                    dragElastic={0.2}
+                    onDragEnd={(_, info) => {
+                      if (Math.abs(info.offset.x) > 60) {
+                        cycleNext();
+                      }
+                    }}
+                    onHoverStart={() => setActiveHoverId(card.id)}
+                    onHoverEnd={() => setActiveHoverId(null)}
+                    tabIndex={0}
+                    onFocus={() => setActiveHoverId(card.id)}
+                    onBlur={() => setActiveHoverId(null)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        const el = document.getElementById("work");
+                        el?.scrollIntoView({ behavior: "smooth" });
+                      } else if (e.key === "ArrowRight") {
+                        cycleNext();
+                      } else if (e.key === "ArrowLeft") {
+                        cyclePrev();
+                      }
+                    }}
+                    aria-label={`Project card: ${card.alt ?? "Featured Project"}`}
+                    className={cn(
+                      "absolute inset-0 aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card p-1.5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.4)] cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-accent transition-shadow duration-300",
+                      isTop && "shadow-[0_25px_60px_-15px_rgba(46,91,255,0.25)] border-accent/40"
+                    )}
+                  >
+                    {/* 4:3 Object-Contain Screenshot Frame */}
+                    <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-image)-0.25rem)] bg-card/60">
+                      <Media
+                        src={card.src}
+                        alt={card.alt ?? ""}
+                        loading="eager"
+                        decoding="async"
+                        className="size-full aspect-[4/3] object-contain"
+                      />
+
+                      {/* Card Overlay Badge on Top or Hover */}
+                      <div
+                        className={cn(
+                          "absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/95 via-background/70 to-transparent p-3 text-left transition-opacity duration-300 flex items-center justify-between",
+                          isTop || isHovered ? "opacity-100" : "opacity-0"
+                        )}
+                      >
+                        <div className="truncate pr-2">
+                          <p className="truncate text-[length:var(--text-label)] font-bold text-foreground">
+                            {card.alt?.split(" interface")[0] ?? "Featured Project"}
+                          </p>
+                          <p className="text-[0.68rem] text-accent font-semibold tracking-wide uppercase">
+                            {isTop ? "Active Project (Drag or Click)" : "In Stack"}
+                          </p>
+                        </div>
+                        <a
+                          href="#work"
+                          tabIndex={-1}
+                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-md hover:scale-105 transition-transform"
+                        >
+                          <Maximize2 className="size-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </motion.div>
+
+          {/* Visible Stack Controls (Previous & Next Buttons + Drag Hint) */}
+          <div className="mt-6 flex items-center gap-3 text-muted-foreground z-50">
+            <button
+              type="button"
+              onClick={cyclePrev}
+              aria-label="Previous project card"
+              className="flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-all hover:border-accent hover:text-accent hover:scale-105 shadow-sm"
+            >
+              <ChevronLeft className="size-5" />
+            </button>
+
+            <span className="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold text-muted-foreground uppercase tracking-wider px-2">
+              <MoveHorizontal className="size-3.5 text-accent animate-pulse" />
+              Swipe / Drag Stack
+            </span>
+
+            <button
+              type="button"
+              onClick={cycleNext}
+              aria-label="Next project card"
+              className="flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-all hover:border-accent hover:text-accent hover:scale-105 shadow-sm"
+            >
+              <ChevronRight className="size-5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default HeroCardHand;
+}
