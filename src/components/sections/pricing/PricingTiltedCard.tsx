@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Check, ShieldCheck, ArrowRight, Calculator, Sparkles } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
@@ -133,20 +133,6 @@ export default function PricingTiltedCard({
   const [selectedServiceIndex, setSelectedServiceIndex] = useState<number>(3); // Default to Professional Websites
   const [selectedMaintenance, setSelectedMaintenance] = useState<number | null>(0); // Default to Essential ($29)
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
-
-  // Sync with WebsiteEngine transfers
-  useEffect(() => {
-    const handleEngineEstimate = (e: Event) => {
-      const detail = (e as CustomEvent).detail;
-      if (detail && typeof detail.serviceIndex === "number") {
-        if (detail.serviceIndex >= 0 && detail.serviceIndex < services.length) {
-          setSelectedServiceIndex(detail.serviceIndex);
-        }
-      }
-    };
-    window.addEventListener("apply-engine-estimate", handleEngineEstimate);
-    return () => window.removeEventListener("apply-engine-estimate", handleEngineEstimate);
-  }, [services.length]);
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) =>
