@@ -59,8 +59,8 @@ const defaultItems: GalleryItem[] = [
     title: "Hustle Field Guide",
     category: "Searchable Business Resource & Catalog",
     description: "Comprehensive digital catalog featuring 1,000+ cataloged business ideas with cost and time breakdown tools.",
-    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-tablet-template-wedding_23-2148188002.jpg",
-    imageAlt: "Beautiful tablet template for wedding",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797581208893-g57gndm0.png",
+    imageAlt: "Hustle Field Guide Atlas Edition cream interface showing catalog of side hustle ideas",
     href: "https://www.hustlefieldguide.com",
     isDemo: false,
     caseStudy: {
