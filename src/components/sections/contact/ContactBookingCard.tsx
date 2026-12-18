@@ -1,4 +1,4 @@
-import { useId, useRef, useState, useEffect } from "react";
+import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
@@ -52,21 +52,6 @@ const ContactBookingCard = ({
   usePreloadImages(sectionRef);
 
   const [messageVal, setMessageVal] = useState<string>("");
-
-  useEffect(() => {
-    const handleEngineEstimate = (e: Event) => {
-      const detail = (e as CustomEvent).detail;
-      if (detail && detail.preset) {
-        setMessageVal((prev) =>
-          prev
-            ? prev
-            : `Hi Caedmon, I customized a website setup for "${detail.businessName}" using the ${detail.preset.name} preset (${detail.preset.tagline}). I'd like to discuss building this out.`
-        );
-      }
-    };
-    window.addEventListener("apply-engine-estimate", handleEngineEstimate);
-    return () => window.removeEventListener("apply-engine-estimate", handleEngineEstimate);
-  }, []);
 
   const form = useSiteForm((fields) => onSubmit?.({ name: fields.name ?? "", email: fields.email ?? "", message: fields.message ?? "" }));
   const labels = { ...defaults, ...fields };
