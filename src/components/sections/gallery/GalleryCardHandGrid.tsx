@@ -36,9 +36,11 @@ type Geo = { top: number; height: number; poses: Pose[] };
 type GalleryItem = {
   title: string;
   category?: string;
+  description?: string;
   imageSrc: string;
   imageAlt?: string;
   href?: string;
+  isDemo?: boolean;
 };
 
 type GalleryCardHandGridProps = {
@@ -78,6 +80,7 @@ const Card = ({ item, index, count, fly, intro, settled, smooth, geo, linkText, 
   const framed = fly && !settled && index < 4;
   const ready = useImageReady(innerRef, inView);
   const shown = fly || (inView && ready);
+  const isExternal = Boolean(item.href && item.href.startsWith("http"));
 
   const body = (
     <>
@@ -87,6 +90,11 @@ const Card = ({ item, index, count, fly, intro, settled, smooth, geo, linkText, 
           framed && "shadow-[0_0_0_8px_var(--card),0_24px_48px_-16px_color-mix(in_srgb,var(--foreground)_28%,transparent)]",
         )}
       >
+        {item.isDemo && (
+          <span className="absolute top-3 left-3 z-10 rounded-full bg-background/90 backdrop-blur-md px-3 py-1 text-[0.7rem] font-bold text-accent border border-border/80 shadow-sm">
+            Demonstration Template
+          </span>
+        )}
         <MotionMedia
           initial={reduce ? false : { scale: 1.12 }}
           animate={shown ? { scale: 1 } : undefined}
@@ -95,18 +103,19 @@ const Card = ({ item, index, count, fly, intro, settled, smooth, geo, linkText, 
           alt={item.imageAlt ?? ""}
           loading={fly && index < 4 ? "eager" : "lazy"}
           decoding="async"
-          className="size-full object-cover"
+          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
       <div className={cn("mt-3 flex items-start justify-between gap-4 transition-opacity duration-[600ms] ease-[cubic-bezier(0.68,0,0.22,0.83)]", framed ? "opacity-0" : "opacity-100")}>
         <div className="flex min-w-0 flex-col gap-1">
           <h3 className="text-[length:var(--text-body-lg)] font-medium leading-[1.3] tracking-[-0.02em] [overflow-wrap:anywhere]">{item.title}</h3>
           {item.category && <p className="text-[length:var(--text-label)] font-semibold leading-[1.2] text-muted-foreground">{item.category}</p>}
+          {item.description && <p className="mt-1 text-[length:var(--text-small)] text-muted-foreground leading-[1.5]">{item.description}</p>}
         </div>
         {item.href && (
-          <div className="mt-1 flex shrink-0 items-center gap-1 opacity-70 transition-opacity duration-300 group-hover:opacity-100">
-            <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
-            <p className="whitespace-nowrap text-[length:var(--text-label)] font-semibold leading-[1.2]">{linkText}</p>
+          <div className="mt-1 flex shrink-0 items-center gap-1 text-accent opacity-90 transition-opacity duration-300 group-hover:opacity-100 font-semibold">
+            <ArrowUpRight aria-hidden="true" className="size-3.5" strokeWidth={2} />
+            <p className="whitespace-nowrap text-[length:var(--text-label)]">{isExternal ? "Visit Site" : linkText}</p>
           </div>
         )}
       </div>
@@ -123,7 +132,12 @@ const Card = ({ item, index, count, fly, intro, settled, smooth, geo, linkText, 
           transition={{ duration: fly ? 0.5 : 0.8, ease: EASE, delay: fly ? intro : (index % 2) * 0.1 }}
         >
           {item.href ? (
-            <a href={item.href} className="group block text-foreground">
+            <a
+              href={item.href}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              className="group block text-foreground"
+            >
               {body}
             </a>
           ) : (
