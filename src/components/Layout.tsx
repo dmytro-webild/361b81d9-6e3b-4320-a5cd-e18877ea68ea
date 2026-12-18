@@ -3,11 +3,14 @@ import NavbarPillCollapse from "@/components/navbars/NavbarPillCollapse";
 import FooterCycleWordmark from "@/components/sections/footer/FooterCycleWordmark";
 
 export default function Layout() {
+  const cbLogo = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332161-o7pckeej.png";
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="square" data-card="outline" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarPillCollapse
           brand="Caedmon Beckwith"
+          logoSrc={cbLogo}
           navItems={[
             {
               name: "Services",
@@ -38,6 +41,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterCycleWordmark
           brand="Caedmon Beckwith"
+          logoSrc={cbLogo}
           titleLead="Let's build"
           cycleWords={[
             "websites",

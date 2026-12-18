@@ -13,6 +13,7 @@ type Button = { text: string; href: string };
 
 type NavbarPillCollapseProps = {
   brand: string;
+  logoSrc?: string;
   avatarSrc?: string;
   navItems: NavItem[];
   cta?: Button;
@@ -23,7 +24,7 @@ type NavbarPillCollapseProps = {
 const NAV_SPRING = { type: "spring", duration: 0.6, bounce: 0 } as const;
 const LINK_SPRING = { type: "spring", duration: 0.6, bounce: 0.2 } as const;
 
-const NavbarPillCollapse = ({ brand, avatarSrc, navItems, cta, menuText = "Open menu", closeText = "Close menu" }: NavbarPillCollapseProps) => {
+const NavbarPillCollapse = ({ brand, logoSrc, avatarSrc, navItems, cta, menuText = "Open menu", closeText = "Close menu" }: NavbarPillCollapseProps) => {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const [collapsed, setCollapsed] = useState(false);
@@ -73,8 +74,19 @@ const NavbarPillCollapse = ({ brand, avatarSrc, navItems, cta, menuText = "Open 
               glass ? "bg-[color-mix(in_srgb,var(--background)_55%,transparent)] backdrop-blur-md" : "bg-background",
             )}
           >
-            <motion.a layout={!reduce ? "position" : false} transition={NAV_SPRING} href="#" aria-label={brand} className="flex min-w-0 items-center gap-2.5 pl-0.5 pr-1 text-foreground">
-              {avatarSrc && <img src={avatarSrc} alt="" decoding="async" className="size-8 shrink-0 rounded-full object-cover" />}
+            <motion.a layout={!reduce ? "position" : false} transition={NAV_SPRING} href="#" aria-label={brand} className="group flex min-w-0 items-center gap-2.5 pl-0.5 pr-1 text-foreground">
+              {logoSrc ? (
+                <motion.img
+                  src={logoSrc}
+                  alt="CB Logo"
+                  decoding="async"
+                  whileHover={{ scale: 1.08 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                  className="h-7 w-auto shrink-0 object-contain"
+                />
+              ) : avatarSrc ? (
+                <img src={avatarSrc} alt="" decoding="async" className="size-8 shrink-0 rounded-full object-cover" />
+              ) : null}
               <p className="truncate text-[length:var(--text-small)] font-semibold leading-[1.12] tracking-[-0.02em]">{brand}</p>
             </motion.a>
 

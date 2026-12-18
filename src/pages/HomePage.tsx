@@ -10,6 +10,10 @@ import ContactBookingCard from "@/components/sections/contact/ContactBookingCard
 import LaunchfolioLoader from "@/components/kit/LaunchfolioLoader";
 
 export default function HomePage() {
+  const revoraImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332157-3reotncn.png";
+  const hustleImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332159-jphr8hl0.png";
+  const portraitImg = "https://storage.googleapis.com/webild/users/user_3NIHIJ4rRnY7IEdeBlDBgPR8Y95/uploaded-1797573332160-zgsr7sfa.jpg";
+
   return (
     <>
       <LaunchfolioLoader
@@ -35,20 +39,20 @@ export default function HomePage() {
           }}
           images={[
             {
-              src: "https://img.b2bpic.net/free-photo/close-up-accounting-sales-statistics-computer-display_482257-122982.jpg",
-              alt: "computer monitor displaying business dashboard"
+              src: revoraImg,
+              alt: "Revora AI Booking OS dark green interface"
             },
             {
-              src: "https://img.b2bpic.net/free-photo/modern-home-office-with-desktop-pc-monitor-displaying-business-analytics_482257-130255.jpg",
-              alt: "computer monitor displaying business analytics"
+              src: hustleImg,
+              alt: "Hustle Field Guide Atlas Edition cream interface"
             },
             {
-              src: "https://img.b2bpic.net/free-photo/ellipsis-three-dots-icon-left-side-with-white-background_187299-40040.jpg",
-              alt: "clean interface layout"
+              src: "photo://modern retail e-commerce website store preview",
+              alt: "Retail and E-Commerce website template preview"
             },
             {
-              src: "https://img.b2bpic.net/free-photo/modern-laptop-with-blank-white-screen-isolated-black-background-close-up_169016-62684.jpg",
-              alt: "modern laptop showcasing responsive web design"
+              src: "photo://event venue rental booking website preview",
+              alt: "Events and Rentals website template preview"
             }
           ]}
         />
@@ -60,59 +64,77 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="FeaturesToolStackList" data-webild-section-id="FeaturesToolStackList-1" data-section="services">
         <FeaturesToolStackList
-          titleQuiet="Capabilities"
-          title="Practical Digital Solutions"
-          toolsLabel="Development & Tooling"
+          titleQuiet="Capabilities & Tooling"
+          title="Development & Technology Stack"
+          toolsLabel="Technologies & Tools Used"
           tools={[
-            {
-              name: "TypeScript",
-              icon: "terminal"
-            },
             {
               name: "React",
               icon: "code-2"
+            },
+            {
+              name: "TypeScript",
+              icon: "terminal"
             },
             {
               name: "Tailwind CSS",
               icon: "layout"
             },
             {
+              name: "Vite",
+              icon: "zap"
+            },
+            {
+              name: "Convex",
+              icon: "database"
+            },
+            {
+              name: "GitHub",
+              icon: "github"
+            },
+            {
+              name: "Freebuff",
+              icon: "layers"
+            },
+            {
+              name: "n8n",
+              icon: "git-merge"
+            },
+            {
               name: "AI & Automation",
-              icon: "cpu"
-            },
-            {
-              name: "Analytics",
-              icon: "bar-chart-2"
-            },
-            {
-              name: "SEO",
-              icon: "search"
+              icon: "workflow"
             }
           ]}
           items={[
             {
-              title: "Revora AI Booking",
-              description: "Automated appointment booking and customer management designed to simplify scheduling and client onboarding.",
+              title: "Revora AI",
+              description: "Automated appointment booking and customer management system engineered for service businesses.",
               icon: "calendar-check",
-              href: "#work"
+              href: "https://www.revoraautomations.com"
             },
             {
               title: "Hustle Field Guide",
-              description: "Searchable resource hub and structured checklists that organize complex content for quick user discovery.",
+              description: "Searchable side hustle resource platform with 1,000 catalogued ideas, real starting costs, and step-by-step plans.",
               icon: "search",
-              href: "#work"
+              href: "https://www.hustlefieldguide.com"
             },
             {
-              title: "Signal Quarry",
-              description: "Automated lead discovery and qualification dashboard built to streamline sales pipeline evaluation.",
-              icon: "filter",
-              href: "#work"
+              title: "Retail & E-Commerce (Demonstration Template)",
+              description: "Modern online storefront layout featuring product collections, shopping cart experience, and structured checkout.",
+              icon: "shopping-bag",
+              href: "https://client-demo-03-retail-and-e-commerce-wi8t0z.freebuff.site"
             },
             {
-              title: "Handsfree Control",
-              description: "Private command architecture built with a zero-leak data philosophy and clean user experience.",
-              icon: "shield-check",
-              href: "#work"
+              title: "Events & Rentals (Demonstration Template)",
+              description: "Event venue showcase and rental booking template designed for space providers and event coordinators.",
+              icon: "building-2",
+              href: "https://client-demo-06-events-and-rentals-5diddc.freebuff.site"
+            },
+            {
+              title: "Food & Hospitality (Demonstration Template)",
+              description: "Restaurant and hospitality web template featuring digital menus, location details, and reservation inquiries.",
+              icon: "coffee",
+              href: "https://client-demo-04-food-and-hospitality-r4gkyk.freebuff.site"
             }
           ]}
         />
@@ -121,39 +143,56 @@ export default function HomePage() {
       <div id="work" data-webild-section="GalleryCardHandGrid" data-webild-section-id="GalleryCardHandGrid-1" data-section="work" data-scene data-gallery>
         <GalleryCardHandGrid
           titleQuiet="Portfolio"
-          title="Featured Projects"
+          title="Featured Projects & Demos"
           items={[
             {
               title: "Revora AI",
-              category: "Booking & Management",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-workspace-with-analytical-data-dashboards-displayed-devices_482257-126633.jpg",
-              imageAlt: "laptop displaying data charts",
-              href: "#work"
+              category: "Booking & Customer Management",
+              description: "Automated booking OS for service businesses.",
+              imageSrc: revoraImg,
+              imageAlt: "Revora AI Booking interface",
+              href: "https://www.revoraautomations.com",
+              isDemo: false
             },
             {
               title: "Hustle Field Guide",
-              category: "Resource Platform",
-              imageSrc: "https://img.b2bpic.net/free-photo/closeup-computer-keyboard_53876-32212.jpg",
-              imageAlt: "close up of computer keyboard",
-              href: "#work"
+              category: "Resource Platform & Checklists",
+              description: "Searchable catalog of side hustle ideas, time estimates, and plans.",
+              imageSrc: hustleImg,
+              imageAlt: "Hustle Field Guide interface",
+              href: "https://www.hustlefieldguide.com",
+              isDemo: false
             },
             {
-              title: "Signal Quarry",
-              category: "Lead Discovery",
-              imageSrc: "https://img.b2bpic.net/free-photo/notebook-office-desk-used-by-hr-expert-vetting-applicants_482257-106882.jpg",
-              imageAlt: "Notebook on office desk used by HR expert vetting applicants",
-              href: "#work"
+              title: "Retail & E-Commerce",
+              category: "Demonstration Template",
+              description: "Storefront template with catalog and cart workflow.",
+              imageSrc: "photo://modern retail e-commerce website store preview",
+              imageAlt: "Retail & E-Commerce demonstration template preview",
+              href: "https://client-demo-03-retail-and-e-commerce-wi8t0z.freebuff.site",
+              isDemo: true
             },
             {
-              title: "Handsfree",
-              category: "AI Command Center",
-              imageSrc: "https://img.b2bpic.net/free-vector/fui-gui-3d-vector-landscape-scan-grid-abstract-futuristic-background-scifi-hitech-design_1217-5841.jpg",
-              imageAlt: "FUI GUI 3D Vector Landscape Scan Grid Abstract futuristic background SciFi HiTech design",
-              href: "#work"
+              title: "Events & Rentals",
+              category: "Demonstration Template",
+              description: "Space rental and venue booking presentation template.",
+              imageSrc: "photo://event venue rental booking website preview",
+              imageAlt: "Events & Rentals demonstration template preview",
+              href: "https://client-demo-06-events-and-rentals-5diddc.freebuff.site",
+              isDemo: true
+            },
+            {
+              title: "Food & Hospitality",
+              category: "Demonstration Template",
+              description: "Restaurant web template with online menus and booking.",
+              imageSrc: "photo://restaurant food hospitality website preview",
+              imageAlt: "Food & Hospitality demonstration template preview",
+              href: "https://client-demo-04-food-and-hospitality-r4gkyk.freebuff.site",
+              isDemo: true
             }
           ]}
           viewAll={{
-            text: "Explore All Work",
+            text: "Request a Similar Website",
             href: "#contact-booking-card"
           }}
         />
@@ -161,30 +200,30 @@ export default function HomePage() {
 
       <div id="process-pill-steps" data-webild-section="ProcessPillSteps" data-webild-section-id="ProcessPillSteps-1" data-section="process-pill-steps">
         <ProcessPillSteps
-          titleQuiet="Methodology"
-          title="Execution Framework"
-          descriptionLead="Built for speed, clarity, and performance."
-          description="A disciplined design process engineered to transform visitors into qualified business leads with approachable design."
+          titleQuiet="Methodology & Turnaround"
+          title="Project Timelines & Process"
+          descriptionLead="Clear expectations from estimate to launch."
+          description="A disciplined development workflow engineered to deliver high-performance websites within transparent timeframes."
           ariaLabel="Development process steps"
           items={[
             {
-              title: "Discovery & Free Estimate",
-              description: "We analyze your business targets, audience needs, and operational workflow to provide a clear starting estimate.",
+              title: "Discovery & Free Consultation (1–2 Days)",
+              description: "Free initial consultation to review your business goals, required functionality, and scope for a clear starting estimate.",
               icon: "Target"
             },
             {
-              title: "Content & Editorial Design",
-              description: "Structuring custom typography, clean spacing, and modern UI components tailored to your brand goals.",
+              title: "Landing Pages (3–5 Business Days)",
+              description: "High-conversion single-page websites structured for quick turnaround, responsive layout, and lead generation.",
               icon: "Layout"
             },
             {
-              title: "Modern Build & Automation",
-              description: "Writing lightweight, responsive code with automated form handling, fast page loads, and solid SEO fundamentals.",
+              title: "Standard Websites (1–3 Weeks)",
+              description: "Multi-page business websites with service breakdowns, editorial typography, automated forms, and SEO fundamentals.",
               icon: "Code2"
             },
             {
-              title: "Launch & Optional Support",
-              description: "Deploying your site with full mobile responsiveness, verified forms, and optional ongoing monthly maintenance.",
+              title: "Advanced Websites & Apps (3–6 Weeks)",
+              description: "Custom web applications, e-commerce storefronts, or booking platforms tailored to your operational requirements.",
               icon: "Rocket"
             }
           ]}
@@ -272,36 +311,36 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="FaqStickyBooking" data-webild-section-id="FaqStickyBooking-1" data-section="contact">
         <FaqStickyBooking
-          titleQuiet="Inquiries & FAQ"
-          title="Frequently Asked Questions"
+          titleQuiet="Inquiries & Terms"
+          title="Business Policies & FAQ"
           items={[
             {
-              title: "What services do you offer and what are your starting prices?",
-              description: "I offer custom web design and development starting at $199 for Landing Pages, $299 for Redesigns, $399 for Business Websites, $699 for Professional Websites, $899 for Booking Websites, $1,199 for E-commerce, and $1,499 for Custom Web Applications. All prices are starting estimates subject to project scope."
+              title: "What are your payment terms and deposit requirements?",
+              description: "Projects require a 30% upfront deposit before work begins, with the remaining 70% due prior to final launch. Three revision rounds are included with every project. Additional revisions beyond three rounds are billed at $35/hour."
             },
             {
-              title: "Do you offer ongoing monthly website maintenance?",
-              description: "Yes, I offer two optional monthly plans: Essential ($29/month) for basic checks and minor fixes, and Professional ($59/month) for regular software updates, performance checks, and proactive maintenance."
+              title: "What is your refund policy?",
+              description: "Full refunds are provided if requested before work officially begins. Once work has commenced, proportional refunds are calculated based on completed milestones for any unfinished work."
             },
             {
-              title: "Are you available for remote projects outside Colorado?",
-              description: "Yes! I am based in Denver, Colorado and work with small businesses and clients remotely nationwide. Local clients in Denver can also meet in person for strategic kickoff sessions."
+              title: "What are your estimated project turnaround times?",
+              description: "Landing pages: 3–5 business days. Standard websites: 1–3 weeks. Advanced websites: 3–6 weeks. Custom web applications: individually estimated based on scope and requirements. All timelines depend on project complexity and prompt client feedback."
             },
             {
-              title: "How do free consultations and estimates work?",
-              description: "Every project starts with a free, no-obligation consultation. We discuss your business goals, required functionality, and timeline, and I provide a clear, scope-based starting estimate."
+              title: "Do you offer consultations and serve clients outside Colorado?",
+              description: "Yes, initial consultations and estimates are always free. I serve clients remotely nationwide across the United States. For clients in Colorado, in-person consultations are available within a reasonable driving distance."
             },
             {
               title: "How does your background with Doorstep Detailing help my website?",
-              description: "Having founded and operated my own mobile detailing business, Doorstep Detailing, I understand client communication, scheduling bottlenecks, and marketing realities firsthand. I build websites that solve practical operational challenges."
+              description: "Having founded and operated my own mobile detailing business, Doorstep Detailing, I understand customer communication, scheduling bottlenecks, marketing, and daily business operations firsthand. I build websites that solve real practical challenges."
             }
           ]}
           booking={{
             titleQuiet: "Direct access",
             title: "Get a Free Estimate",
             description: "Contact me today via call, email, or form. I reply within 24 hours with a scope-based estimate.",
-            imageSrc: "https://img.b2bpic.net/free-photo/unwell-leader-taking-painkiller-ease-pain-due-overload-burnout_482257-116824.jpg",
-            imageAlt: "Unwell leader taking a painkiller to ease the pain due to overload and burnout",
+            imageSrc: portraitImg,
+            imageAlt: "Caedmon Beckwith",
             cta: {
               text: "Let's work together",
               href: "#contact-booking-card"
