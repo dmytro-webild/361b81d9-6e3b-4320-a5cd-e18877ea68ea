@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useId, useRef, useState, useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
@@ -50,6 +50,24 @@ const ContactBookingCard = ({
   const { ease, slow } = useKitMotion();
   const sectionRef = useRef<HTMLElement>(null);
   usePreloadImages(sectionRef);
+
+  const [messageVal, setMessageVal] = useState<string>("");
+
+  useEffect(() => {
+    const handleEngineEstimate = (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail && detail.preset) {
+        setMessageVal((prev) =>
+          prev
+            ? prev
+            : `Hi Caedmon, I customized a website setup for "${detail.businessName}" using the ${detail.preset.name} preset (${detail.preset.tagline}). I'd like to discuss building this out.`
+        );
+      }
+    };
+    window.addEventListener("apply-engine-estimate", handleEngineEstimate);
+    return () => window.removeEventListener("apply-engine-estimate", handleEngineEstimate);
+  }, []);
+
   const form = useSiteForm((fields) => onSubmit?.({ name: fields.name ?? "", email: fields.email ?? "", message: fields.message ?? "" }));
   const labels = { ...defaults, ...fields };
 
@@ -107,6 +125,8 @@ const ContactBookingCard = ({
                 name="message"
                 required
                 rows={4}
+                value={messageVal}
+                onChange={(e) => setMessageVal(e.target.value)}
                 disabled={form.sent || form.sending}
                 placeholder="Describe your project, website goals, or current setup..."
                 className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent py-3 text-[length:var(--text-body-lg)] leading-[1.4] text-foreground outline-none transition-all duration-300 focus:border-accent focus:ring-0 disabled:opacity-60"

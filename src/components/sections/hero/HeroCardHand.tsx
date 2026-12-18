@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
-import { ChevronLeft, ChevronRight, Maximize2, MoveHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, MoveHorizontal, Sparkles, Layers } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import LaunchfolioTwoTone from "@/components/kit/LaunchfolioTwoTone";
 import Media from "@/components/kit/Media";
+import WebsiteEngine from "@/components/sections/hero/WebsiteEngine";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -57,6 +58,9 @@ export default function HeroCardHand({
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+
+  // Mode switcher state: "engine" (Website Engine interactive 3D) vs "stack" (Project Portfolio Stack)
+  const [rightMode, setRightMode] = useState<"engine" | "stack">("engine");
 
   // Stack ordering state
   const [cards, setCards] = useState(() =>
@@ -125,9 +129,9 @@ export default function HeroCardHand({
         className
       )}
     >
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 items-center gap-[clamp(3rem,6vw,4rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-[clamp(1.5rem,3vw,3rem)]">
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 items-start gap-[clamp(3rem,5vw,4rem)] lg:grid-cols-[1fr_1.2fr] lg:gap-[clamp(1.5rem,3vw,3rem)]">
         {/* Left Column: Text & CTAs */}
-        <div className="flex min-w-0 flex-col items-start">
+        <div className="flex min-w-0 flex-col items-start lg:sticky lg:top-28">
           {availability && (
             <motion.div
               {...fade(0.1)}
@@ -161,7 +165,7 @@ export default function HeroCardHand({
               initial={reduce ? false : { opacity: 0.001, filter: "blur(5px)", y: 10 }}
               animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
               transition={{ duration: 0.6, ease: EASE, delay: introDelay + 0.35 }}
-              className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[26rem] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground [overflow-wrap:anywhere]"
+              className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[28rem] text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground [overflow-wrap:anywhere]"
             >
               {descriptionLead && <p className="inline font-semibold text-foreground">{descriptionLead}</p>}
               {descriptionLead && description && " "}
@@ -169,8 +173,38 @@ export default function HeroCardHand({
             </motion.div>
           )}
 
+          {/* Hero View Switcher Tab (Website Engine vs Project Stack) */}
+          <motion.div {...fade(0.4)} className="mt-5 flex items-center gap-2 rounded-full border border-border bg-card/80 p-1 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setRightMode("engine")}
+              className={cn(
+                "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.75rem] font-bold transition-all",
+                rightMode === "engine"
+                  ? "bg-accent text-accent-foreground shadow-md"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <Sparkles className="size-3.5" />
+              <span>Website Engine (Interactive 3D)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setRightMode("stack")}
+              className={cn(
+                "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.75rem] font-bold transition-all",
+                rightMode === "stack"
+                  ? "bg-accent text-accent-foreground shadow-md"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <Layers className="size-3.5" />
+              <span>Project Stack</span>
+            </button>
+          </motion.div>
+
           {(primaryButton || secondaryButton) && (
-            <motion.div {...fade(0.45)} className="mt-[clamp(1.75rem,3vw,2.25rem)] flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <motion.div {...fade(0.5)} className="mt-[clamp(1.75rem,3vw,2.25rem)] flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               {primaryButton && (
                 <a href={primaryButton.href} data-hero-button className={cn("btn-primary group w-full sm:w-auto", primaryButton.avatarSrc && "pl-2.5")}>
                   {primaryButton.avatarSrc && (
@@ -190,149 +224,142 @@ export default function HeroCardHand({
           )}
         </div>
 
-        {/* Right Column: Interactive 3D Card Stack */}
-        <div
-          ref={containerRef}
-          onPointerMove={handlePointerMove}
-          onPointerLeave={handlePointerLeave}
-          className="relative mx-auto flex aspect-[4/3] w-full max-w-[32rem] flex-col items-center justify-center lg:max-w-none select-none"
-        >
-          {/* Card Stack Container */}
-          <motion.div
-            style={
-              reduce
-                ? undefined
-                : {
-                    rotateX: mousePos.y,
-                    rotateY: mousePos.x,
-                    perspective: 1000,
-                  }
-            }
-            transition={{ type: "spring", stiffness: 200, damping: 20 }}
-            className="relative aspect-[4/3] w-[88%] sm:w-[82%] max-w-[28rem]"
-          >
-            <AnimatePresence mode="popLayout">
-              {cards.map((card, index) => {
-                const pose = STACK_POSES[index] || STACK_POSES[STACK_POSES.length - 1];
-                const isHovered = activeHoverId === card.id;
-                const isTop = index === 0;
-
-                return (
-                  <motion.div
-                    key={card.id}
-                    layout={!reduce}
-                    initial={reduce ? false : { opacity: 0, scale: 0.8, y: 100 }}
-                    animate={{
-                      opacity: 1,
-                      scale: isHovered ? pose.scale * 1.05 : pose.scale,
-                      x: pose.x,
-                      y: isHovered ? pose.y - 14 : pose.y,
-                      rotate: isHovered ? 0 : pose.rotate,
-                      zIndex: isHovered ? 40 : pose.zIndex,
-                    }}
-                    exit={{ opacity: 0, scale: 0.7, y: -80, rotate: -15 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 24,
-                    }}
-                    drag={isTop ? "x" : false}
-                    dragConstraints={{ left: -100, right: 100 }}
-                    dragElastic={0.2}
-                    onDragEnd={(_, info) => {
-                      if (Math.abs(info.offset.x) > 60) {
-                        cycleNext();
+        {/* Right Column: Signature Interactive Experience "The Website Engine" */}
+        <div className="flex w-full min-w-0 flex-col items-center">
+          {rightMode === "engine" ? (
+            <WebsiteEngine className="w-full" />
+          ) : (
+            <div
+              ref={containerRef}
+              onPointerMove={handlePointerMove}
+              onPointerLeave={handlePointerLeave}
+              className="relative mx-auto flex aspect-[4/3] w-full max-w-[32rem] flex-col items-center justify-center lg:max-w-none select-none py-6"
+            >
+              {/* Card Stack Container */}
+              <motion.div
+                style={
+                  reduce
+                    ? undefined
+                    : {
+                        rotateX: mousePos.y,
+                        rotateY: mousePos.x,
+                        perspective: 1000,
                       }
-                    }}
-                    onHoverStart={() => setActiveHoverId(card.id)}
-                    onHoverEnd={() => setActiveHoverId(null)}
-                    tabIndex={0}
-                    onFocus={() => setActiveHoverId(card.id)}
-                    onBlur={() => setActiveHoverId(null)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        const el = document.getElementById("work");
-                        el?.scrollIntoView({ behavior: "smooth" });
-                      } else if (e.key === "ArrowRight") {
-                        cycleNext();
-                      } else if (e.key === "ArrowLeft") {
-                        cyclePrev();
-                      }
-                    }}
-                    aria-label={`Project card: ${card.alt ?? "Featured Project"}`}
-                    className={cn(
-                      "absolute inset-0 aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card p-1.5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.4)] cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-accent transition-shadow duration-300",
-                      isTop && "shadow-[0_25px_60px_-15px_rgba(46,91,255,0.25)] border-accent/40"
-                    )}
-                  >
-                    {/* 4:3 Object-Contain Screenshot Frame */}
-                    <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-image)-0.25rem)] bg-card/60">
-                      <Media
-                        src={card.src}
-                        alt={card.alt ?? ""}
-                        loading="eager"
-                        decoding="async"
-                        className="size-full aspect-[4/3] object-contain"
-                      />
+                }
+                transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                className="relative aspect-[4/3] w-[88%] sm:w-[82%] max-w-[28rem]"
+              >
+                <AnimatePresence mode="popLayout">
+                  {cards.map((card, index) => {
+                    const pose = STACK_POSES[index] || STACK_POSES[STACK_POSES.length - 1];
+                    const isHoveredCard = activeHoverId === card.id;
+                    const isTop = index === 0;
 
-                      {/* Card Overlay Badge on Top or Hover */}
-                      <div
+                    return (
+                      <motion.div
+                        key={card.id}
+                        layout={!reduce}
+                        initial={reduce ? false : { opacity: 0, scale: 0.8, y: 100 }}
+                        animate={{
+                          opacity: 1,
+                          scale: isHoveredCard ? pose.scale * 1.05 : pose.scale,
+                          x: pose.x,
+                          y: isHoveredCard ? pose.y - 14 : pose.y,
+                          rotate: isHoveredCard ? 0 : pose.rotate,
+                          zIndex: isHoveredCard ? 40 : pose.zIndex,
+                        }}
+                        exit={{ opacity: 0, scale: 0.7, y: -80, rotate: -15 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 300,
+                          damping: 24,
+                        }}
+                        drag={isTop ? "x" : false}
+                        dragConstraints={{ left: -100, right: 100 }}
+                        dragElastic={0.2}
+                        onDragEnd={(_, info) => {
+                          if (Math.abs(info.offset.x) > 60) {
+                            cycleNext();
+                          }
+                        }}
+                        onHoverStart={() => setActiveHoverId(card.id)}
+                        onHoverEnd={() => setActiveHoverId(null)}
+                        tabIndex={0}
+                        onFocus={() => setActiveHoverId(card.id)}
+                        onBlur={() => setActiveHoverId(null)}
+                        aria-label={`Project card: ${card.alt ?? "Featured Project"}`}
                         className={cn(
-                          "absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/95 via-background/70 to-transparent p-3 text-left transition-opacity duration-300 flex items-center justify-between",
-                          isTop || isHovered ? "opacity-100" : "opacity-0"
+                          "absolute inset-0 aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)] border border-border bg-card p-1.5 shadow-[0_20px_45px_-15px_rgba(0,0,0,0.4)] cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-accent transition-shadow duration-300",
+                          isTop && "shadow-[0_25px_60px_-15px_rgba(46,91,255,0.25)] border-accent/40"
                         )}
                       >
-                        <div className="truncate pr-2">
-                          <p className="truncate text-[length:var(--text-label)] font-bold text-foreground">
-                            {card.alt?.split(" interface")[0] ?? "Featured Project"}
-                          </p>
-                          <p className="text-[0.68rem] text-accent font-semibold tracking-wide uppercase">
-                            {isTop ? "Active Project (Drag or Click)" : "In Stack"}
-                          </p>
+                        <div className="relative size-full overflow-hidden rounded-[calc(var(--radius-image)-0.25rem)] bg-card/60">
+                          <Media
+                            src={card.src}
+                            alt={card.alt ?? ""}
+                            loading="eager"
+                            decoding="async"
+                            className="size-full aspect-[4/3] object-contain"
+                          />
+
+                          <div
+                            className={cn(
+                              "absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/95 via-background/70 to-transparent p-3 text-left transition-opacity duration-300 flex items-center justify-between",
+                              isTop || isHoveredCard ? "opacity-100" : "opacity-0"
+                            )}
+                          >
+                            <div className="truncate pr-2">
+                              <p className="truncate text-[length:var(--text-label)] font-bold text-foreground">
+                                {card.alt?.split(" interface")[0] ?? "Featured Project"}
+                              </p>
+                              <p className="text-[0.68rem] text-accent font-semibold tracking-wide uppercase">
+                                {isTop ? "Active Project (Drag or Click)" : "In Stack"}
+                              </p>
+                            </div>
+                            <a
+                              href="#work"
+                              tabIndex={-1}
+                              className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-md hover:scale-105 transition-transform"
+                            >
+                              <Maximize2 className="size-3.5" />
+                            </a>
+                          </div>
                         </div>
-                        <a
-                          href="#work"
-                          tabIndex={-1}
-                          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-md hover:scale-105 transition-transform"
-                        >
-                          <Maximize2 className="size-3.5" />
-                        </a>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
+                      </motion.div>
+                    );
+                  })}
+                </AnimatePresence>
+              </motion.div>
 
-          {/* Visible Stack Controls (Previous & Next Buttons + Drag Hint) */}
-          <div className="mt-6 flex items-center gap-3 text-muted-foreground z-50">
-            <button
-              type="button"
-              onClick={cyclePrev}
-              aria-label="Previous project card"
-              className="flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-all hover:border-accent hover:text-accent hover:scale-105 shadow-sm"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
+              <div className="mt-6 flex items-center gap-3 text-muted-foreground z-50">
+                <button
+                  type="button"
+                  onClick={cyclePrev}
+                  aria-label="Previous project card"
+                  className="flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-all hover:border-accent hover:text-accent hover:scale-105 shadow-sm"
+                >
+                  <ChevronLeft className="size-5" />
+                </button>
 
-            <span className="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold text-muted-foreground uppercase tracking-wider px-2">
-              <MoveHorizontal className="size-3.5 text-accent animate-pulse" />
-              Swipe / Drag Stack
-            </span>
+                <span className="inline-flex items-center gap-1.5 text-[0.72rem] font-semibold text-muted-foreground uppercase tracking-wider px-2">
+                  <MoveHorizontal className="size-3.5 text-accent animate-pulse" />
+                  Swipe / Drag Stack
+                </span>
 
-            <button
-              type="button"
-              onClick={cycleNext}
-              aria-label="Next project card"
-              className="flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-all hover:border-accent hover:text-accent hover:scale-105 shadow-sm"
-            >
-              <ChevronRight className="size-5" />
-            </button>
-          </div>
+                <button
+                  type="button"
+                  onClick={cycleNext}
+                  aria-label="Next project card"
+                  className="flex size-9 items-center justify-center rounded-full border border-border bg-card/80 text-foreground transition-all hover:border-accent hover:text-accent hover:scale-105 shadow-sm"
+                >
+                  <ChevronRight className="size-5" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
   );
 }
+
